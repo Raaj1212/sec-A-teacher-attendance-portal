@@ -118,12 +118,12 @@
     }
 
     input, select {
-      min-height: 52px;
+      min-height: 50px;
       padding: 10px 12px;
       margin-top: 4px;
       border: 1.5px solid #94a3b8;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       width: 100%;
       background: #ffffff;
@@ -140,8 +140,10 @@
       cursor: pointer;
       margin: 4px 2px;
     }
-    button.sm { min-height: 40px; padding: 7px 11px; font-size: 13px; border-radius: 10px; }
+    button.sm { min-height: 38px; padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
     .green { background: linear-gradient(135deg, #15803d, #16a34a); }
+    .red { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+    .orange { background: linear-gradient(135deg, #b45309, #d97706); }
     .grey { background: #475569; }
     .sky { background: linear-gradient(135deg, #0369a1, #0284c7); }
 
@@ -238,28 +240,46 @@
 
     .section {
       padding: 12px 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       background: var(--card-bg);
       border: 1.5px solid var(--border-color);
       border-radius: 14px;
     }
     .section h3 { margin: 0 0 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 8px; font-size: 18px; font-weight: 900; }
+    .sub-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .sub-box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 900; color: var(--primary-dark); }
     .filter-bar { display: grid; grid-template-columns: 1fr; gap: 10px; background: #f1f5f9; padding: 10px; border-radius: 12px; margin-bottom: 10px; }
-    .filter-bar label { font-size: 13px; font-weight: 800; display: flex; flex-direction: column; color: var(--text-muted); }
+    .filter-bar label, .form-grid label { font-size: 13px; font-weight: 800; display: flex; flex-direction: column; color: var(--text-muted); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 14px; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: center; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 13.5px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 7px; text-align: center; white-space: nowrap; }
     th { background: #eef2ff; color: var(--primary-dark); font-weight: 900; }
-    .wrap { overflow-x: auto; max-height: 480px; border-radius: 12px; border: 1.5px solid var(--border-color); }
+    .wrap { overflow-x: auto; max-height: 460px; border-radius: 12px; border: 1.5px solid var(--border-color); }
 
     #msg { padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; display: none; font-weight: 800; font-size: 14px; }
     #msg.err { background: var(--danger-bg); color: #7f1d1d; display: block; }
     #msg.info { background: var(--success-bg); color: #14532d; display: block; }
 
+    .t-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 12px; }
+    @media (min-width: 720px) { .t-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .t-kpi-card { border-radius: 14px; padding: 12px 8px; text-align: center; border: 2px solid var(--border-color); cursor: pointer; user-select: none; }
+    .t-kpi-present { background: var(--success-bg); border-color: #4ade80; }
+    .t-kpi-absent { background: var(--danger-bg); border-color: #f87171; }
+    .t-kpi-late { background: var(--warning-bg); border-color: #fbbf24; }
+    .t-kpi-preout { background: var(--preout-bg); border-color: #fb923c; }
+    .t-kpi-card.active-tkpi { border: 3px solid var(--primary-dark); box-shadow: 0 6px 16px rgba(49, 46, 129, 0.22); }
+    .t-kpi-label { font-size: 12px; font-weight: 900; text-transform: uppercase; }
+    .t-kpi-val { font-size: 28px; font-weight: 900; margin-top: 2px; color: var(--text-main); }
+    .t-kpi-sub { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+
     .calendar-container { background: #ffffff; padding: 10px; border-radius: 16px; border: 1.5px solid var(--border-color); }
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
     .day-header { font-weight: 900; background: linear-gradient(135deg, #312e81, #4f46e5); color: #ffffff; padding: 9px 0; font-size: 13px; border-radius: 9px; }
-    .day-cell { min-height: 92px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 11px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .day-cell { min-height: 92px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 11px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .day-cell.dimmed { opacity: 0.22; }
+    .day-cell.highlighted { box-shadow: 0 0 0 2.5px var(--primary-dark); }
     .day-num { font-weight: 900; font-size: 16px; }
     .badge { padding: 4px 5px; border-radius: 6px; font-size: 10.5px; font-weight: 900; color: #ffffff; width: 100%; line-height: 1.25; word-break: break-word; }
     .bg-in { background: var(--success); }
@@ -267,7 +287,19 @@
     .bg-exit { background: var(--info); }
     .bg-preout { background: var(--preout); }
     .bg-absent { background: var(--danger); }
+
+    .settings-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
     .kiosk-card { background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .admin-contacts-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+    @media (min-width: 768px) { .admin-contacts-grid { grid-template-columns: repeat(2, 1fr); } }
+    .admin-contact-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; }
+    .admin-contact-box h4 { margin: 0 0 8px; font-size: 14px; font-weight: 900; color: var(--primary-dark); }
+    .contact-row { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .contact-idx { font-size: 12px; font-weight: 900; color: #ffffff; background: var(--primary); border-radius: 8px; height: 36px; display: flex; align-items: center; justify-content: center; }
+    .check-inline { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; margin-bottom: 8px; cursor: pointer; }
+    .check-inline input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin: 0; }
+    .chk-cell { width: 20px; height: 20px; min-height: 20px; margin: 0 auto; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -316,10 +348,11 @@
     <div class="main-nav-tabs">
       <button class="nav-tab-btn active" id="ntab-1" onclick="switchMainTab(1)">📊 Report</button>
       <button class="nav-tab-btn" id="ntab-7" onclick="switchMainTab(7)">📅 Calendar</button>
-      <button class="nav-tab-btn" id="ntab-5" onclick="switchMainTab(5)">👥 Staff</button>
+      <button class="nav-tab-btn" id="ntab-5" onclick="switchMainTab(5)">👥 Staff & Groups</button>
       <button class="nav-tab-btn" id="ntab-6" onclick="switchMainTab(6)">⚙️ Settings</button>
     </div>
 
+    <!-- TAB 1: REPORT -->
     <div class="section" id="main-section-1">
       <h3>📊 Master Report (Logs)</h3>
       <div class="filter-bar">
@@ -340,6 +373,7 @@
       </table></div>
     </div>
 
+    <!-- TAB 7: CALENDAR -->
     <div class="section hidden" id="main-section-7">
       <h3>📅 Monthly Calendar Attendance</h3>
       <div class="filter-bar">
@@ -347,8 +381,36 @@
         <label>Select Month <input type="month" id="calendar-selected-month" onchange="loadCalendarData()"></label>
         <button type="button" class="green" onclick="loadCalendarData()">Get Calendar</button>
       </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+        <div id="teacher-name-box" style="font-weight:900; color:var(--primary-dark);">शिक्षक और महीना चुनकर Get दबाएं</div>
+        <button type="button" class="sm grey" onclick="setTeacherKpiFilter('ALL')">Show All Days</button>
+      </div>
+
+      <div class="t-kpi-grid">
+        <div class="t-kpi-card t-kpi-present" id="tkpi-card-present" onclick="setTeacherKpiFilter('present')">
+          <div class="t-kpi-label">Teacher Present</div>
+          <div id="tkpi-present" class="t-kpi-val">0</div>
+          <div class="t-kpi-sub">Tap to filter</div>
+        </div>
+        <div class="t-kpi-card t-kpi-absent" id="tkpi-card-absent" onclick="setTeacherKpiFilter('absent')">
+          <div class="t-kpi-label">Teacher Absent</div>
+          <div id="tkpi-absent" class="t-kpi-val">0</div>
+          <div class="t-kpi-sub">Tap to filter</div>
+        </div>
+        <div class="t-kpi-card t-kpi-late" id="tkpi-card-late" onclick="setTeacherKpiFilter('late')">
+          <div class="t-kpi-label">Teacher Late In</div>
+          <div id="tkpi-late" class="t-kpi-val">0</div>
+          <div class="t-kpi-sub">Tap to filter</div>
+        </div>
+        <div class="t-kpi-card t-kpi-preout" id="tkpi-card-preout" onclick="setTeacherKpiFilter('preout')">
+          <div class="t-kpi-label">Teacher Pre-Out</div>
+          <div id="tkpi-preout" class="t-kpi-val">0</div>
+          <div class="t-kpi-sub">Tap to filter</div>
+        </div>
+      </div>
+
       <div class="calendar-container">
-        <div id="teacher-name-box" style="text-align:center; font-weight:800; margin-bottom:8px; color:var(--primary-dark);">शिक्षक और महीना चुनकर Get दबाएं</div>
         <div class="calendar-grid">
           <div class="day-header">Sun</div><div class="day-header">Mon</div><div class="day-header">Tue</div><div class="day-header">Wed</div><div class="day-header">Thu</div><div class="day-header">Fri</div><div class="day-header">Sat</div>
         </div>
@@ -356,21 +418,151 @@
       </div>
     </div>
 
+    <!-- TAB 5: STAFF & GROUPS -->
     <div class="section hidden" id="main-section-5">
-      <h3>👥 Teachers & Calendar Links</h3>
-      <div class="wrap"><table>
-        <thead><tr><th>Name</th><th>Mobile</th><th>ID</th><th>Group</th><th>Calendar Link</th></tr></thead>
+      <h3>👥 Staff & Groups Management</h3>
+
+      <!-- Add / Edit Teacher -->
+      <div class="sub-box">
+        <h4>➕ Add / Edit Teacher</h4>
+        <div class="form-grid">
+          <label>Teacher Name <input type="text" id="t-name" placeholder="e.g. Ashutosh Kumar"></label>
+          <label>Device ID <input type="text" id="t-id" placeholder="e.g. 1"></label>
+          <label>Mobile (91...) <input type="text" id="t-phone" placeholder="91XXXXXXXXXX"></label>
+          <label>Email <input type="email" id="t-email" placeholder="teacher@school.com"></label>
+          <label>Group / Shift <select id="t-group"><option value="Default">Default</option></select></label>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="green" onclick="saveTeacherFromPortal()">💾 Save Teacher</button>
+          <button type="button" class="grey" onclick="clearTeacherForm()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Bulk Assign / Remove Group -->
+      <div class="sub-box">
+        <h4>🔀 Assign / Remove Selected Teachers to Group</h4>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="assign-group-select" style="flex:1; min-width:180px;"><option value="Default">Default</option></select>
+          <button type="button" class="sky" onclick="assignSelectedToGroup()">✅ Assign to Group</button>
+          <button type="button" class="orange" onclick="removeSelectedFromGroup()">↩ Move to Default</button>
+        </div>
+      </div>
+
+      <!-- Teachers Table -->
+      <div class="wrap" style="margin-bottom:14px;"><table>
+        <thead><tr><th><input type="checkbox" class="chk-cell" onclick="toggleAllTeachers(this.checked)"></th><th>Name</th><th>ID</th><th>Mobile</th><th>Group</th><th>Calendar Link</th><th>Actions</th></tr></thead>
         <tbody id="teachers-body"></tbody>
+      </table></div>
+
+      <!-- Groups Management -->
+      <div class="sub-box">
+        <h4>⏰ Create / Edit Group (Shift Timings)</h4>
+        <div class="form-grid">
+          <label>Group Name <input type="text" id="g-name" placeholder="e.g. Morning Shift"></label>
+          <label>Start Time <input type="time" id="g-start" value="09:00"></label>
+          <label>Late Tolerance <input type="time" id="g-late" value="09:15"></label>
+          <label>Out Time Limit <input type="time" id="g-out" value="15:30"></label>
+        </div>
+        <button type="button" class="green" style="margin-top:8px;" onclick="saveGroupFromPortal()">💾 Save Group</button>
+      </div>
+
+      <div class="wrap"><table>
+        <thead><tr><th>Group Name</th><th>Start Time</th><th>Late Tolerance</th><th>Out Limit</th><th>Actions</th></tr></thead>
+        <tbody id="groups-body"></tbody>
       </table></div>
     </div>
 
+    <!-- TAB 6: SETTINGS -->
     <div class="section hidden" id="main-section-6">
+      <h3>⚙️ System & Notification Settings</h3>
       <div class="kiosk-card" style="background:#f0fdf4; border-color:#86efac;">
         <div style="font-size:14px; font-weight:900; color:#14532d; margin-bottom:6px;">🗓️ Admin Universal Calendar Link (Password: 123)</div>
         <div id="settings-admin-cal-url" style="font-size:12px; font-weight:700; background:#fff; border:1.5px solid #86efac; border-radius:10px; padding:10px; word-break:break-all; margin-bottom:8px;"></div>
         <button type="button" class="sm sky" onclick="copyAdminCalendarLink()">📋 Copy Admin Link</button>
         <button type="button" class="sm green" onclick="openAdminCalendarLink()">↗ Open Admin Cal</button>
       </div>
+
+      <div class="kiosk-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--primary-dark);">🔢 4-Digit Temporary Universal PIN (12 Hours)</div>
+            <div style="font-size:12px; color:var(--text-muted);">एक बार इस्तेमाल या 12 घंटे बाद अपने आप नया पिन बनता है</div>
+          </div>
+          <button type="button" class="sm orange" onclick="regenerateTempPinFromPortal()">🔄 Generate New PIN</button>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <div style="background:#ffffff; border:2px solid var(--primary); border-radius:12px; padding:10px 18px; text-align:center;">
+            <div style="font-size:10px; font-weight:800; color:var(--text-muted);">ACTIVE PIN</div>
+            <div id="temp-pin-display" style="font-size:26px; font-weight:900; letter-spacing:5px; color:var(--primary-dark);">----</div>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted);">
+            <div><b>Expires At:</b> <span id="temp-pin-expiry">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Universal Kiosk Devices GPS Rules -->
+      <div class="sub-box">
+        <h4>📱 Bound Universal Kiosk Devices (GPS Rules)</h4>
+        <div class="wrap" style="margin-bottom:8px;"><table>
+          <thead><tr><th>Label</th><th>Token</th><th>Require GPS</th><th>Action</th></tr></thead>
+          <tbody id="universal-devices-body"></tbody>
+        </table></div>
+        <button type="button" class="sm sky" onclick="saveUniversalDevicesRules()">💾 Save Device GPS Rules</button>
+      </div>
+
+      <div class="settings-grid">
+        <label>Teacher Notification Mode <select id="st-teacher-mode">
+          <option value="Both">Both (WhatsApp + Email)</option>
+          <option value="WhatsApp">WhatsApp Only</option>
+          <option value="Email">Email Only</option>
+          <option value="None">None</option>
+        </select></label>
+        <label>Admin Notification Mode <select id="st-admin-mode">
+          <option value="Both">Both (WhatsApp + Email)</option>
+          <option value="WhatsApp">WhatsApp Only</option>
+          <option value="Email">Email Only</option>
+          <option value="None">None</option>
+        </select></label>
+        <label>Punch Logic Mode <select id="st-punch-mode">
+          <option value="Every_Punch">Every Punch (In / Out Alternate)</option>
+          <option value="First_In_Last_Out">First In & Last Out Only</option>
+        </select></label>
+        <label>Scheduled Final Out WhatsApp After <input type="time" id="st-wa-final-out-time" value="15:00"></label>
+        <label>WhatsApp Cloud API Token <input type="text" id="st-wa-token" placeholder="EAA..."></label>
+        <label>WhatsApp Phone Number ID <input type="text" id="st-wa-phone-id" placeholder="Phone Number ID"></label>
+        <label>School WhatsApp Number <input type="text" id="st-school-phone" placeholder="91..."></label>
+        <label>WABA ID <input type="text" id="st-waba-id" placeholder="WhatsApp Business Account ID"></label>
+        <label>School Latitude <input type="text" id="st-school-lat" placeholder="26.5833"></label>
+        <label>School Longitude <input type="text" id="st-school-lng" placeholder="85.5167"></label>
+        <label>GPS Radius (Meters) <input type="number" id="st-gps-radius" value="30"></label>
+        <label>Kiosk Attendance Mode <select id="st-kiosk-mode">
+          <option value="Universal_And_Teacher">Universal & Teacher Kiosk</option>
+          <option value="Universal_Only">Universal Kiosk Only</option>
+          <option value="Teacher_Only">Teacher Kiosk Only</option>
+        </select></label>
+        <label>Kiosk Punch Delay (Sec) <input type="number" id="st-kiosk-delay" value="3"></label>
+        <label>Universal Kiosk Master PIN <input type="text" id="st-universal-pin" placeholder="bps1234"></label>
+      </div>
+
+      <div style="margin-top:12px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px;">
+        <label class="check-inline"><input type="checkbox" id="st-wa-first-in"> Send WhatsApp Immediately on First In</label>
+        <label class="check-inline"><input type="checkbox" id="st-wa-timed-out"> Send Scheduled Final Out WhatsApp</label>
+        <label class="check-inline"><input type="checkbox" id="st-email-all"> Send Email on Every Punch</label>
+      </div>
+
+      <div class="admin-contacts-grid">
+        <div class="admin-contact-box">
+          <h4>📱 Admin WhatsApp Numbers (Up to 8)</h4>
+          <div id="admin-phones-container"></div>
+        </div>
+        <div class="admin-contact-box">
+          <h4>✉️ Admin Email Addresses (Up to 8)</h4>
+          <div id="admin-emails-container"></div>
+        </div>
+      </div>
+
+      <button type="button" class="green" style="margin-top:14px; width:100%;" onclick="saveSettingsFromPortal()">💾 Save All Settings</button>
     </div>
   </div>
 
@@ -386,8 +578,9 @@
 <script>
   const EXEC_URL = "https://script.google.com/macros/s/AKfycbwn7aamcT4C7L56FFCBlbHIKxZXVIpmFVX-wdEibmOQaMcFBCJHP4TWylDAtqirItxb/exec";
   const PORTAL_AUTH_KEY = "bps_master_portal_auth_v1";
-  let teachersData = [], logsData = [], absentList = [], noFinalOutList = [];
+  let teachersData = [], logsData = [], groupsData = [], universalDevicesData = [];
   let currentFontScale = 1.12;
+  let lastCalMonthVal = "", lastCalAttMap = {}, activeTeacherKpiFilter = "ALL";
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
@@ -406,14 +599,29 @@
     document.documentElement.style.setProperty("--font-scale", String(currentFontScale));
   }
 
+  (function buildContactInputs() {
+    let pHtml = "", eHtml = "";
+    for (let i = 1; i <= 8; i++) {
+      pHtml += `<div class="contact-row"><div class="contact-idx">${i}</div><input type="text" id="st-adm-phone-${i}" placeholder="91XXXXXXXXXX"></div>`;
+      eHtml += `<div class="contact-row"><div class="contact-idx">${i}</div><input type="email" id="st-adm-email-${i}" placeholder="admin${i}@school.com"></div>`;
+    }
+    $("admin-phones-container").innerHTML = pHtml;
+    $("admin-emails-container").innerHTML = eHtml;
+  })();
+
   function getBaseFolder_() {
     const base = window.location.href.split("#")[0].split("?")[0];
     return base.endsWith("/") ? base : base.substring(0, base.lastIndexOf("/") + 1);
   }
   function getAdminCalendarUrl_() { return getBaseFolder_() + "admin-calendar.html"; }
-  function openTeacherCalendarLink(tid) {
+  function getTeacherCalendarUrl_(tid) {
     const m = $("calendar-selected-month").value || (new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0"));
-    window.open(getBaseFolder_() + "teacher-calendar.html?teacherId=" + encodeURIComponent(tid) + "&month=" + encodeURIComponent(m), "_blank");
+    return getBaseFolder_() + "teacher-calendar.html?teacherId=" + encodeURIComponent(tid) + "&month=" + encodeURIComponent(m);
+  }
+  function openTeacherCalendarLink(tid) { window.open(getTeacherCalendarUrl_(tid), "_blank"); }
+  function copyTeacherCalendarLink(tid) {
+    const u = getTeacherCalendarUrl_(tid);
+    navigator.clipboard ? navigator.clipboard.writeText(u).then(() => show("Teacher Calendar लिंक कॉपी हो गया!", "info", true)) : prompt("लिंक कॉपी करें:", u);
   }
   function copyAdminCalendarLink() {
     const u = getAdminCalendarUrl_();
@@ -469,6 +677,192 @@
     renderLogs();
   }
 
+  function postAction_(payload, successMsg) {
+    show("Processing...", "info", false);
+    return fetch(EXEC_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      show(successMsg || "Saved! Syncing...", "info", true);
+      setTimeout(loadDashboard, 1200);
+    }).catch(err => show("Error: " + err, "err", false));
+  }
+
+  // ==================== TEACHERS & GROUPS ====================
+  function clearTeacherForm() {
+    $("t-name").value = ""; $("t-id").value = ""; $("t-phone").value = ""; $("t-email").value = ""; $("t-group").value = "Default";
+  }
+  function editTeacherRow(idx) {
+    const t = teachersData[idx];
+    if (!t) return;
+    $("t-name").value = t.name || "";
+    $("t-id").value = t.deviceId || "";
+    $("t-phone").value = t.phone || "";
+    $("t-email").value = t.email || "";
+    $("t-group").value = t.group || "Default";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function saveTeacherFromPortal() {
+    const name = $("t-name").value.trim(), deviceId = $("t-id").value.trim();
+    if (!name || !deviceId) { show("Name और Device ID ज़रूरी हैं!", "err", true); return; }
+    postAction_({
+      action: "saveTeacher",
+      name: name,
+      deviceId: deviceId,
+      phone: $("t-phone").value.trim(),
+      email: $("t-email").value.trim(),
+      group: $("t-group").value || "Default"
+    }, "Teacher saved!").then(clearTeacherForm);
+  }
+  function deleteTeacherFromPortal(deviceId) {
+    if (!confirm("क्या आप वाकई Teacher ID " + deviceId + " को डिलीट करना चाहते हैं?")) return;
+    postAction_({ action: "deleteTeacher", deviceId: deviceId }, "Teacher deleted!");
+  }
+  function toggleAllTeachers(checked) {
+    document.querySelectorAll(".teacher-chk").forEach(c => { c.checked = checked; });
+  }
+  function getSelectedTeacherIds_() {
+    return Array.from(document.querySelectorAll(".teacher-chk:checked")).map(c => c.value);
+  }
+  function assignSelectedToGroup() {
+    const ids = getSelectedTeacherIds_();
+    if (ids.length === 0) { show("कृपया कम से कम 1 टीचर चुनें।", "err", true); return; }
+    postAction_({ action: "assignGroup", groupName: $("assign-group-select").value || "Default", deviceIds: ids }, "Teachers assigned to group!");
+  }
+  function removeSelectedFromGroup() {
+    const ids = getSelectedTeacherIds_();
+    if (ids.length === 0) { show("कृपया कम से कम 1 टीचर चुनें।", "err", true); return; }
+    postAction_({ action: "removeGroup", deviceIds: ids }, "Teachers moved to Default group!");
+  }
+  function editGroupRow(idx) {
+    const g = groupsData[idx];
+    if (!g) return;
+    $("g-name").value = g.name || "";
+    $("g-start").value = g.startTime || "09:00";
+    $("g-late").value = g.lateTolerance || "09:15";
+    $("g-out").value = g.outTimeLimit || "15:30";
+  }
+  function saveGroupFromPortal() {
+    const name = $("g-name").value.trim();
+    if (!name) { show("Group Name ज़रूरी है!", "err", true); return; }
+    postAction_({
+      action: "saveGroup",
+      name: name,
+      startTime: $("g-start").value || "09:00",
+      lateTolerance: $("g-late").value || "09:15",
+      outTimeLimit: $("g-out").value || "15:30"
+    }, "Group saved!");
+  }
+  function deleteGroupFromPortal(groupName) {
+    if (!confirm("क्या आप वाकई Group '" + groupName + "' को डिलीट करना चाहते हैं?")) return;
+    postAction_({ action: "deleteGroup", groupName: groupName }, "Group deleted!");
+  }
+
+  // ==================== SETTINGS & UNIVERSAL DEVICES ====================
+  function renderTempPinInfo(pin, expiresMs) {
+    $("temp-pin-display").innerText = pin || "----";
+    $("temp-pin-expiry").innerText = expiresMs ? new Date(Number(expiresMs)).toLocaleString("en-IN") : "-";
+  }
+  function renderUniversalDevices(list) {
+    universalDevicesData = list || [];
+    $("universal-devices-body").innerHTML = universalDevicesData.map((d, idx) =>
+      `<tr>
+        <td>${esc(d.label)}</td>
+        <td style="font-size:11px;">${esc(d.deviceToken)}</td>
+        <td><input type="checkbox" class="chk-cell uni-gps-chk" data-idx="${idx}" ${d.requireGps ? "checked" : ""}></td>
+        <td><button type="button" class="sm red" onclick="deleteUniversalDeviceFromPortal('${esc(d.deviceToken)}')">🗑️</button></td>
+      </tr>`
+    ).join("") || '<tr><td colspan="4">No Universal devices bound yet</td></tr>';
+  }
+  function saveUniversalDevicesRules() {
+    const updated = universalDevicesData.map((d, idx) => {
+      const chk = document.querySelector(`.uni-gps-chk[data-idx="${idx}"]`);
+      return { deviceToken: d.deviceToken, label: d.label, requireGps: chk ? chk.checked : d.requireGps };
+    });
+    postAction_({ action: "saveUniversalDevices", devices: updated }, "Universal Devices GPS rules updated!");
+  }
+  function deleteUniversalDeviceFromPortal(token) {
+    if (!confirm("इस Universal डिवाइस को हटाएं?")) return;
+    postAction_({ action: "deleteUniversalDevice", deviceToken: token }, "Universal device deleted!");
+  }
+
+  function populateSettingsForm(st) {
+    if (!st) return;
+    $("st-teacher-mode").value = st.teacherNotifMode || "Both";
+    $("st-admin-mode").value = st.adminNotifMode || "Both";
+    $("st-punch-mode").value = st.punchMode || "Every_Punch";
+    $("st-wa-final-out-time").value = st.waFinalOutAfterTime || "15:00";
+    $("st-wa-token").value = st.waToken || "";
+    $("st-wa-phone-id").value = st.waPhoneId || "";
+    $("st-school-phone").value = st.schoolPhone || "";
+    $("st-waba-id").value = st.wabaId || "";
+    $("st-school-lat").value = st.schoolLat || "26.5833";
+    $("st-school-lng").value = st.schoolLng || "85.5167";
+    $("st-gps-radius").value = st.gpsRadiusMeters || "30";
+    $("st-kiosk-mode").value = st.kioskAttendanceMode || "Universal_And_Teacher";
+    $("st-kiosk-delay").value = st.kioskPunchDelaySec !== undefined ? st.kioskPunchDelaySec : "3";
+    $("st-universal-pin").value = st.universalPin || "bps1234";
+    $("st-wa-first-in").checked = (st.waFirstInEnabled !== false);
+    $("st-wa-timed-out").checked = (st.waTimedOutEnabled !== false);
+    $("st-email-all").checked = (st.emailAllPunchesEnabled !== false);
+    renderTempPinInfo(st.tempPin, st.tempPinExpires);
+    renderUniversalDevices(st.universalDevices || []);
+
+    const phones = st.adminPhones || [];
+    const emails = st.adminEmails || [];
+    for (let i = 1; i <= 8; i++) {
+      $("st-adm-phone-" + i).value = phones[i - 1] || "";
+      $("st-adm-email-" + i).value = emails[i - 1] || "";
+    }
+  }
+
+  function saveSettingsFromPortal() {
+    const phones = [], emails = [];
+    for (let i = 1; i <= 8; i++) {
+      phones.push($("st-adm-phone-" + i).value.trim());
+      emails.push($("st-adm-email-" + i).value.trim());
+    }
+    const payloadObj = {
+      teacherNotifMode: $("st-teacher-mode").value,
+      adminNotifMode: $("st-admin-mode").value,
+      punchMode: $("st-punch-mode").value,
+      waFinalOutAfterTime: $("st-wa-final-out-time").value.trim() || "15:00",
+      waFirstInEnabled: $("st-wa-first-in").checked,
+      waTimedOutEnabled: $("st-wa-timed-out").checked,
+      emailAllPunchesEnabled: $("st-email-all").checked,
+      waToken: $("st-wa-token").value.trim(),
+      waPhoneId: $("st-wa-phone-id").value.trim(),
+      schoolPhone: $("st-school-phone").value.trim(),
+      wabaId: $("st-waba-id").value.trim(),
+      schoolLat: $("st-school-lat").value.trim() || "26.5833",
+      schoolLng: $("st-school-lng").value.trim() || "85.5167",
+      gpsRadiusMeters: $("st-gps-radius").value.trim() || "30",
+      kioskAttendanceMode: $("st-kiosk-mode").value,
+      kioskPunchDelaySec: $("st-kiosk-delay").value.trim() || "3",
+      universalPin: $("st-universal-pin").value.trim() || "bps1234",
+      adminPhones: phones,
+      adminEmails: emails
+    };
+    postAction_({ action: "saveSettings", settings: payloadObj }, "Settings saved!");
+  }
+
+  function regenerateTempPinFromPortal() {
+    show("Generating new 4-digit PIN...", "info", false);
+    fetch(EXEC_URL + "?action=regeneratePin&_t=" + Date.now(), { mode: "cors" })
+      .then(r => r.json())
+      .then(res => {
+        if (res && res.status === "SUCCESS") {
+          renderTempPinInfo(res.pin, res.expiresAt);
+          show("नया 4-डिजिट PIN तैयार है: " + res.pin, "info", true);
+        } else {
+          show("PIN जनरेट नहीं हो सका।", "err", false);
+        }
+      })
+      .catch(err => show("Error: " + err, "err", false));
+  }
+
   function loadDashboard() {
     show("Loading dashboard...", "info", false);
     fetch(EXEC_URL + "?action=getDashboard&_t=" + Date.now(), { mode: "cors" })
@@ -480,8 +874,7 @@
         $("msg").className = "";
         teachersData = data.teachers || [];
         logsData = data.logs || [];
-        absentList = data.absentList || [];
-        noFinalOutList = data.noFinalOutList || [];
+        groupsData = data.groups || [];
         $("kpi-in").innerText = data.kpi["in"];
         $("kpi-late").innerText = data.kpi.late;
         $("kpi-absent").innerText = data.kpi.absent;
@@ -489,7 +882,43 @@
         $("kpi-nofinalout").innerText = data.kpi.noFinalOut || 0;
 
         $("calendar-teacher-select").innerHTML = teachersData.map(t => `<option value="${esc(t.deviceId)}">${esc(t.name)} (ID: ${esc(t.deviceId)})</option>`).join("");
-        $("teachers-body").innerHTML = teachersData.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.phone)}</td><td><b>${esc(t.deviceId)}</b></td><td>${esc(t.group)}</td><td><button type="button" class="sm green" onclick="openTeacherCalendarLink('${esc(t.deviceId)}')">↗ Open</button></td></tr>`).join("");
+
+        const groupOpts = '<option value="Default">Default</option>' + groupsData.map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join("");
+        $("t-group").innerHTML = groupOpts;
+        $("assign-group-select").innerHTML = groupOpts;
+
+        $("teachers-body").innerHTML = teachersData.map((t, idx) =>
+          `<tr>
+            <td><input type="checkbox" class="chk-cell teacher-chk" value="${esc(t.deviceId)}"></td>
+            <td>${esc(t.name)}</td>
+            <td><b>${esc(t.deviceId)}</b></td>
+            <td>${esc(t.phone)}</td>
+            <td>${esc(t.group)}</td>
+            <td>
+              <button type="button" class="sm sky" onclick="copyTeacherCalendarLink('${esc(t.deviceId)}')">📋 Copy</button>
+              <button type="button" class="sm green" onclick="openTeacherCalendarLink('${esc(t.deviceId)}')">↗ Open</button>
+            </td>
+            <td>
+              <button type="button" class="sm orange" onclick="editTeacherRow(${idx})">✏️</button>
+              <button type="button" class="sm red" onclick="deleteTeacherFromPortal('${esc(t.deviceId)}')">🗑️</button>
+            </td>
+          </tr>`
+        ).join("");
+
+        $("groups-body").innerHTML = groupsData.map((g, idx) =>
+          `<tr>
+            <td><b>${esc(g.name)}</b></td>
+            <td>${esc(g.startTime)}</td>
+            <td>${esc(g.lateTolerance)}</td>
+            <td>${esc(g.outTimeLimit)}</td>
+            <td>
+              <button type="button" class="sm orange" onclick="editGroupRow(${idx})">✏️</button>
+              <button type="button" class="sm red" onclick="deleteGroupFromPortal('${esc(g.name)}')">🗑️</button>
+            </td>
+          </tr>`
+        ).join("") || '<tr><td colspan="5">No groups created yet</td></tr>';
+
+        if (data.settings) populateSettingsForm(data.settings);
         renderLogs();
       })
       .catch(err => show("Error: " + err, "err", false));
@@ -507,17 +936,33 @@
     $("log-table-body").innerHTML = h || '<tr><td colspan="9">No records found</td></tr>';
   }
 
+  function setTeacherKpiFilter(key) {
+    activeTeacherKpiFilter = (key !== "ALL" && activeTeacherKpiFilter === key) ? "ALL" : (key || "ALL");
+    ["present", "absent", "late", "preout"].forEach(k => {
+      const el = $("tkpi-card-" + k);
+      if (el) el.classList.toggle("active-tkpi", activeTeacherKpiFilter === k);
+    });
+    if (lastCalMonthVal) renderCalendar(lastCalMonthVal, lastCalAttMap);
+  }
+
   function loadCalendarData() {
     const tid = $("calendar-teacher-select").value;
     const m = $("calendar-selected-month").value;
     if (!tid || !m) return;
+    activeTeacherKpiFilter = "ALL";
+    ["present", "absent", "late", "preout"].forEach(k => {
+      const el = $("tkpi-card-" + k);
+      if (el) el.classList.remove("active-tkpi");
+    });
     $("teacher-name-box").innerText = "Loading calendar...";
     fetch(EXEC_URL + "?action=getTeacherCalendar&teacherId=" + encodeURIComponent(tid) + "&month=" + encodeURIComponent(m) + "&_t=" + Date.now(), { mode: "cors" })
       .then(r => r.json())
       .then(res => {
         if (!res || res.error) { $("teacher-name-box").innerText = "टीचर नहीं मिले!"; $("calendar-body").innerHTML = ""; return; }
+        lastCalMonthVal = m;
+        lastCalAttMap = res.attendance || {};
         $("teacher-name-box").innerText = `शिक्षक: ${res.teacher.name} (ID: ${res.teacher.id}) • ${m}`;
-        renderCalendar(m, res.attendance || {});
+        renderCalendar(m, lastCalAttMap);
       })
       .catch(err => { $("teacher-name-box").innerText = "Error: " + err; });
   }
@@ -528,25 +973,45 @@
     const totalDays = new Date(y, mo, 0).getDate();
     const now = new Date();
     const todayIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    let presentCount = 0, absentCount = 0, lateCount = 0, preOutCount = 0;
     let html = "";
-    for (let i = 0; i < firstDay; i++) html += '<div class="day-cell" style="background:transparent;border:none;"></div>';
+    for (let i = 0; i < firstDay; i++) html += '<div class="day-cell" style="background:transparent;border:none;cursor:default;"></div>';
     for (let d = 1; d <= totalDays; d++) {
       const rec = map[d] || map[String(d)];
       const isoDate = y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-      let badges = [], bg = "#f8fafc";
+      let badges = [], bg = "#f8fafc", dayCat = "none";
+      const isLate = rec && String(rec.inStatus || "").toLowerCase().indexOf("late") >= 0;
+      const isPre = rec && String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0;
+
       if (rec) {
-        const isLate = String(rec.inStatus || "").toLowerCase().indexOf("late") >= 0;
-        const isPre = String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0;
+        presentCount++;
+        dayCat = "present";
+        if (isLate) { lateCount++; dayCat = "late"; }
+        if (isPre) { preOutCount++; if (!isLate) dayCat = "preout"; }
         if (rec.firstIn) { badges.push(`<span class="badge ${isLate ? "bg-late" : "bg-in"}">${isLate ? "LATE" : "IN"}: ${esc(rec.firstIn)}</span>`); bg = isLate ? "#fef3c7" : "#dcfce7"; }
         if (rec.lastOut) { badges.push(`<span class="badge ${isPre ? "bg-preout" : "bg-exit"}">${isPre ? "PRE" : "OUT"}: ${esc(rec.lastOut)}</span>`); if (isPre) bg = "#ffedd5"; }
       } else if (isoDate <= todayIso) {
+        absentCount++;
+        dayCat = "absent";
         bg = "#fee2e2";
         badges.push('<span class="badge bg-absent">ABSENT</span>');
       } else {
         badges.push('<span style="color:#64748b;font-weight:900;">—</span>');
       }
-      html += `<div class="day-cell" style="background:${bg}"><span class="day-num">${d}</span>${badges.join("")}</div>`;
+
+      let isMatch = (activeTeacherKpiFilter === "ALL");
+      if (activeTeacherKpiFilter === "present" && rec) isMatch = true;
+      if (activeTeacherKpiFilter === "late" && isLate) isMatch = true;
+      if (activeTeacherKpiFilter === "preout" && isPre) isMatch = true;
+      if (activeTeacherKpiFilter === "absent" && dayCat === "absent") isMatch = true;
+      const stateCls = (activeTeacherKpiFilter !== "ALL") ? (isMatch ? " highlighted" : " dimmed") : "";
+
+      html += `<div class="day-cell${stateCls}" style="background:${bg}" onclick="if('${dayCat}'!=='none')setTeacherKpiFilter('${dayCat}')"><span class="day-num">${d}</span>${badges.join("")}</div>`;
     }
+    $("tkpi-present").innerText = String(presentCount);
+    $("tkpi-absent").innerText = String(absentCount);
+    $("tkpi-late").innerText = String(lateCount);
+    $("tkpi-preout").innerText = String(preOutCount);
     $("calendar-body").innerHTML = html;
   }
 </script>
