@@ -99,7 +99,7 @@
       border: 1.5px solid #cbd5e1;
     }
     label { display: block; font-size: 15px; font-weight: 900; color: var(--muted); margin-bottom: 6px; }
-    select, input, button {
+    input, button {
       width: 100%;
       min-height: 54px;
       border-radius: 12px;
@@ -107,17 +107,17 @@
       font-size: 18px;
       font-weight: 800;
     }
-    select, input { background: #ffffff; color: var(--text); border: 2px solid #94a3b8; }
-    select:focus, input:focus { border-color: var(--primary); outline: none; }
+    input { background: #ffffff; color: var(--text); border: 2px solid #94a3b8; }
+    input:focus { border-color: var(--primary); outline: none; }
     button { background: linear-gradient(135deg, #312e81, #4f46e5); color: #ffffff; border: none; cursor: pointer; }
     .info-bar {
       margin-top: 10px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       color: var(--primary-dark);
       background: #eef2ff;
       border: 1.5px solid #a5b4fc;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       display: flex;
       justify-content: space-between;
@@ -205,7 +205,7 @@
 </head>
 <body>
   <div class="top-bar">
-    <h2>📅 Teacher Calendar</h2>
+    <h2>📅 My Attendance</h2>
     <div class="top-right">
       <button type="button" class="font-btn" onclick="adjustFontSize(-0.08)">A-</button>
       <button type="button" class="font-btn" onclick="adjustFontSize(0.08)">A+</button>
@@ -216,10 +216,6 @@
   <div class="wrap">
     <div class="card">
       <div class="controls">
-        <div>
-          <label for="teacher-select">Select Teacher</label>
-          <select id="teacher-select" onchange="loadCalendar()"></select>
-        </div>
         <div>
           <label for="month-input">Select Month</label>
           <input type="month" id="month-input" onchange="loadCalendar()">
@@ -269,7 +265,7 @@
     const EXEC_URL = "https://script.google.com/macros/s/AKfycbwn7aamcT4C7L56FFCBlbHIKxZXVIpmFVX-wdEibmOQaMcFBCJHP4TWylDAtqirItxb/exec";
     const now = new Date();
     const params = new URLSearchParams(window.location.search);
-    const presetTeacherId = String(params.get("teacherId") || "").trim();
+    const teacherId = String(params.get("teacherId") || "").trim();
     const presetMonth = String(params.get("month") || "").trim();
 
     if ("serviceWorker" in navigator) {
@@ -304,42 +300,21 @@
       if (lastMonthVal) renderGrid(lastMonthVal, lastAttMap);
     }
 
-    function initTeacherCalendar() {
-      document.getElementById("info-text").textContent = "Loading teachers...";
-      fetch(EXEC_URL + "?action=getDashboard&_t=" + Date.now(), { mode: "cors" })
-        .then(r => r.json())
-        .then(data => {
-          const sel = document.getElementById("teacher-select");
-          const teachers = (data && data.teachers) || [];
-          sel.innerHTML = "";
-          teachers.forEach(t => {
-            const opt = document.createElement("option");
-            opt.value = t.deviceId;
-            opt.textContent = `${t.name} (ID: ${t.deviceId})`;
-            sel.appendChild(opt);
-          });
-          if (presetTeacherId && Array.from(sel.options).some(o => String(o.value) === presetTeacherId)) {
-            sel.value = presetTeacherId;
-          }
-          if (sel.value) loadCalendar();
-          else document.getElementById("info-text").textContent = "Teachers_Master में कोई शिक्षक नहीं मिला।";
-        })
-        .catch(err => {
-          document.getElementById("info-text").textContent = "Error loading teachers: " + err;
-        });
-    }
-
     function loadCalendar() {
-      const tid = document.getElementById("teacher-select").value;
+      if (!teacherId) {
+        document.getElementById("info-text").textContent = "Teacher ID नहीं मिला। कृपया अपने ईमेल या एडमिन के भेजे लिंक से खोलें।";
+        document.getElementById("calendar-days").innerHTML = "";
+        return;
+      }
       const mVal = document.getElementById("month-input").value;
-      if (!tid || !mVal) return;
+      if (!mVal) return;
       activeKpiFilter = "ALL";
       ["present", "absent", "late", "preout"].forEach(k => {
         const el = document.getElementById("kpi-card-" + k);
         if (el) el.classList.remove("active-kpi");
       });
       document.getElementById("info-text").textContent = "Loading calendar...";
-      fetch(EXEC_URL + "?action=getTeacherCalendar&teacherId=" + encodeURIComponent(tid) + "&month=" + encodeURIComponent(mVal) + "&_t=" + Date.now(), { mode: "cors" })
+      fetch(EXEC_URL + "?action=getTeacherCalendar&teacherId=" + encodeURIComponent(teacherId) + "&month=" + encodeURIComponent(mVal) + "&_t=" + Date.now(), { mode: "cors" })
         .then(r => r.json())
         .then(res => {
           if (!res || res.error) {
@@ -349,7 +324,7 @@
           }
           lastMonthVal = mVal;
           lastAttMap = res.attendance || {};
-          document.getElementById("info-text").textContent = `Teacher: ${res.teacher.name} (ID: ${res.teacher.id}) • Month: ${mVal}`;
+          document.getElementById("info-text").textContent = `👤 ${res.teacher.name} (ID: ${res.teacher.id}) • ${mVal}`;
           renderGrid(mVal, lastAttMap);
         })
         .catch(err => {
@@ -366,7 +341,7 @@
       let presentCount = 0, absentCount = 0, lateCount = 0, preOutCount = 0, html = "";
       for (let i = 0; i < firstDay; i++) html += '<div class="day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
-        const rec = attMap[d];
+        const rec = attMap[d] || attMap[String(d)];
         const isoDate = year + "-" + String(monthIdx + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
         let dayClass = "", body = '<span class="muted-dash">—</span>', dayCat = "none";
 
@@ -415,7 +390,7 @@
       return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    initTeacherCalendar();
+    loadCalendar();
   </script>
 </body>
 </html>
