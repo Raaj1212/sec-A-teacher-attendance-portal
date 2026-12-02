@@ -259,13 +259,14 @@
     .calendar-container { background: #ffffff; padding: 10px; border-radius: 16px; border: 1.5px solid var(--border-color); }
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
     .day-header { font-weight: 900; background: linear-gradient(135deg, #312e81, #4f46e5); color: #ffffff; padding: 9px 0; font-size: 13px; border-radius: 9px; }
-    .day-cell { min-height: 112px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 11px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .day-cell { min-height: 92px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 11px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .day-num { font-weight: 900; font-size: 16px; }
     .badge { padding: 4px 5px; border-radius: 6px; font-size: 10.5px; font-weight: 900; color: #ffffff; width: 100%; line-height: 1.25; word-break: break-word; }
     .bg-in { background: var(--success); }
     .bg-late { background: var(--warning); }
     .bg-exit { background: var(--info); }
     .bg-preout { background: var(--preout); }
+    .bg-absent { background: var(--danger); }
     .kiosk-card { background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
   </style>
 </head>
@@ -342,8 +343,8 @@
     <div class="section hidden" id="main-section-7">
       <h3>📅 Monthly Calendar Attendance</h3>
       <div class="filter-bar">
-        <label>Select Teacher <select id="calendar-teacher-select"></select></label>
-        <label>Select Month <input type="month" id="calendar-selected-month"></label>
+        <label>Select Teacher <select id="calendar-teacher-select" onchange="loadCalendarData()"></select></label>
+        <label>Select Month <input type="month" id="calendar-selected-month" onchange="loadCalendarData()"></label>
         <button type="button" class="green" onclick="loadCalendarData()">Get Calendar</button>
       </div>
       <div class="calendar-container">
@@ -405,10 +406,14 @@
     document.documentElement.style.setProperty("--font-scale", String(currentFontScale));
   }
 
-  function getAdminCalendarUrl_() {
+  function getBaseFolder_() {
     const base = window.location.href.split("#")[0].split("?")[0];
-    const folder = base.endsWith("/") ? base : base.substring(0, base.lastIndexOf("/") + 1);
-    return folder + "admin-calendar.html";
+    return base.endsWith("/") ? base : base.substring(0, base.lastIndexOf("/") + 1);
+  }
+  function getAdminCalendarUrl_() { return getBaseFolder_() + "admin-calendar.html"; }
+  function openTeacherCalendarLink(tid) {
+    const m = $("calendar-selected-month").value || (new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0"));
+    window.open(getBaseFolder_() + "teacher-calendar.html?teacherId=" + encodeURIComponent(tid) + "&month=" + encodeURIComponent(m), "_blank");
   }
   function copyAdminCalendarLink() {
     const u = getAdminCalendarUrl_();
@@ -484,7 +489,7 @@
         $("kpi-nofinalout").innerText = data.kpi.noFinalOut || 0;
 
         $("calendar-teacher-select").innerHTML = teachersData.map(t => `<option value="${esc(t.deviceId)}">${esc(t.name)} (ID: ${esc(t.deviceId)})</option>`).join("");
-        $("teachers-body").innerHTML = teachersData.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.phone)}</td><td><b>${esc(t.deviceId)}</b></td><td>${esc(t.group)}</td><td><button type="button" class="sm green" onclick="openAdminCalendarLink()">↗ Open</button></td></tr>`).join("");
+        $("teachers-body").innerHTML = teachersData.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.phone)}</td><td><b>${esc(t.deviceId)}</b></td><td>${esc(t.group)}</td><td><button type="button" class="sm green" onclick="openTeacherCalendarLink('${esc(t.deviceId)}')">↗ Open</button></td></tr>`).join("");
         renderLogs();
       })
       .catch(err => show("Error: " + err, "err", false));
@@ -506,29 +511,39 @@
     const tid = $("calendar-teacher-select").value;
     const m = $("calendar-selected-month").value;
     if (!tid || !m) return;
+    $("teacher-name-box").innerText = "Loading calendar...";
     fetch(EXEC_URL + "?action=getTeacherCalendar&teacherId=" + encodeURIComponent(tid) + "&month=" + encodeURIComponent(m) + "&_t=" + Date.now(), { mode: "cors" })
       .then(r => r.json())
       .then(res => {
         if (!res || res.error) { $("teacher-name-box").innerText = "टीचर नहीं मिले!"; $("calendar-body").innerHTML = ""; return; }
         $("teacher-name-box").innerText = `शिक्षक: ${res.teacher.name} (ID: ${res.teacher.id}) • ${m}`;
         renderCalendar(m, res.attendance || {});
-      });
+      })
+      .catch(err => { $("teacher-name-box").innerText = "Error: " + err; });
   }
 
   function renderCalendar(mVal, map) {
     const [y, mo] = mVal.split("-").map(Number);
     const firstDay = new Date(y, mo - 1, 1).getDay();
     const totalDays = new Date(y, mo, 0).getDate();
+    const now = new Date();
+    const todayIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     let html = "";
     for (let i = 0; i < firstDay; i++) html += '<div class="day-cell" style="background:transparent;border:none;"></div>';
     for (let d = 1; d <= totalDays; d++) {
-      const rec = map[d];
-      let badges = "", bg = "#f8fafc";
+      const rec = map[d] || map[String(d)];
+      const isoDate = y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      let badges = [], bg = "#f8fafc";
       if (rec) {
         const isLate = String(rec.inStatus || "").toLowerCase().indexOf("late") >= 0;
         const isPre = String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0;
         if (rec.firstIn) { badges.push(`<span class="badge ${isLate ? "bg-late" : "bg-in"}">${isLate ? "LATE" : "IN"}: ${esc(rec.firstIn)}</span>`); bg = isLate ? "#fef3c7" : "#dcfce7"; }
-        if (rec.lastOut) { badges.push(`<span class="badge ${isPre ? "bg-preout" : "bg-exit"}">${isPre ? "PRE" : "OUT"}: ${esc(rec.lastOut)}</span>`); }
+        if (rec.lastOut) { badges.push(`<span class="badge ${isPre ? "bg-preout" : "bg-exit"}">${isPre ? "PRE" : "OUT"}: ${esc(rec.lastOut)}</span>`); if (isPre) bg = "#ffedd5"; }
+      } else if (isoDate <= todayIso) {
+        bg = "#fee2e2";
+        badges.push('<span class="badge bg-absent">ABSENT</span>');
+      } else {
+        badges.push('<span style="color:#64748b;font-weight:900;">—</span>');
       }
       html += `<div class="day-cell" style="background:${bg}"><span class="day-num">${d}</span>${badges.join("")}</div>`;
     }
