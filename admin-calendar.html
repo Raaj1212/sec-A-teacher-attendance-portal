@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#312e81">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BPS Admin Cal">
   <link rel="manifest" href="./manifest.json">
   <title>BPS Admin Universal Teacher Calendar</title>
   <style>
@@ -28,7 +29,7 @@
       --preout-bg: #ffedd5;
       --absent: #b91c1c;
       --absent-bg: #fee2e2;
-      --font-scale: 1.15;
+      --font-scale: 1.32;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -47,52 +48,54 @@
       width: 100%;
       background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
       color: #ffffff;
-      padding: 16px;
+      padding: 16px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       box-shadow: 0 6px 18px rgba(49, 46, 129, 0.22);
     }
-    .top-bar h2 { margin: 0; font-size: 21px; font-weight: 900; }
+    .top-bar h2 { margin: 0; font-size: 22px; font-weight: 900; }
     .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .font-btn {
-      min-height: 42px;
-      min-width: 40px;
+      min-height: 44px;
+      min-width: 42px;
       width: auto;
       padding: 6px 10px;
       margin: 0;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.4);
-      font-size: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      font-size: 16px;
       font-weight: 900;
       cursor: pointer;
     }
     .admin-badge {
       background: rgba(255, 255, 255, 0.24);
       color: #ffffff;
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       white-space: nowrap;
     }
-    .wrap { padding: 12px; width: 100%; }
+    .wrap { padding: 10px; width: 100%; }
     .card {
       background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 12px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
-    .view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .view-switch { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .view-switch { grid-template-columns: repeat(3, 1fr); } }
     .view-btn {
-      min-height: 48px;
+      min-height: 54px;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       border: 2px solid var(--border);
       background: #ffffff;
@@ -107,35 +110,36 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .card-head h3 { margin: 0; font-size: 18px; font-weight: 900; color: var(--primary-dark); }
+    .card-head h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--primary-dark); }
     .pdf-btn {
       width: auto;
-      min-height: 40px;
-      padding: 6px 14px;
-      font-size: 13px;
+      min-height: 46px;
+      padding: 8px 16px;
+      font-size: 15px;
       border-radius: 10px;
       background: linear-gradient(135deg, #0369a1, #0284c7);
     }
 
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
       align-items: end;
       background: var(--soft);
       padding: 12px;
       border-radius: 14px;
-      border: 1.5px solid #cbd5e1;
+      border: 2px solid #cbd5e1;
     }
-    label { display: block; font-size: 15px; font-weight: 900; color: var(--muted); margin-bottom: 6px; }
+    @media (min-width: 720px) { .controls { grid-template-columns: repeat(2, 1fr); } }
+    label { display: block; font-size: 15px; font-weight: 900; color: var(--muted); margin-bottom: 4px; }
     select, input, button {
       width: 100%;
-      min-height: 52px;
+      min-height: 56px;
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 17px;
+      padding: 12px 14px;
+      font-size: 18px;
       font-weight: 800;
     }
     select, input { background: #ffffff; color: var(--text); border: 2px solid #94a3b8; }
@@ -143,12 +147,12 @@
     button { background: linear-gradient(135deg, #312e81, #4f46e5); color: #ffffff; border: none; cursor: pointer; }
     .info-bar {
       margin-top: 10px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       color: var(--primary-dark);
       background: #eef2ff;
       border: 1.5px solid #a5b4fc;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       display: flex;
       justify-content: space-between;
@@ -158,9 +162,9 @@
     }
     .reset-kpi-btn {
       width: auto;
-      min-height: 38px;
+      min-height: 42px;
       padding: 6px 14px;
-      font-size: 13px;
+      font-size: 14px;
       border-radius: 9px;
       background: #334155;
     }
@@ -180,8 +184,8 @@
     .kpi-card.k-late { background: var(--late-bg); border-color: #fbbf24; }
     .kpi-card.k-preout, .kpi-card.k-out { background: var(--preout-bg); border-color: #fb923c; }
     .kpi-card.active-kpi { border: 3px solid var(--primary-dark); box-shadow: 0 8px 20px rgba(49, 46, 129, 0.25); }
-    .kpi-label { font-size: 13px; font-weight: 900; text-transform: uppercase; }
-    .kpi-val { font-size: 32px; font-weight: 900; margin-top: 4px; }
+    .kpi-label { font-size: 14px; font-weight: 900; text-transform: uppercase; }
+    .kpi-val { font-size: 34px; font-weight: 900; margin-top: 4px; }
     .kpi-hint { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 2px; }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
@@ -196,7 +200,7 @@
     }
     .day {
       min-width: 0;
-      min-height: 96px;
+      min-height: 104px;
       background: var(--soft);
       border: 1.5px solid #94a3b8;
       border-radius: 10px;
@@ -215,10 +219,10 @@
     .day.day-absent { background: var(--absent-bg); border-color: #f87171; }
     .day.dimmed { opacity: 0.22; }
     .day.highlighted { box-shadow: 0 0 0 2.5px var(--primary-dark); }
-    .day-num { font-weight: 900; font-size: 16px; }
+    .day-num { font-weight: 900; font-size: 17px; }
     .pill {
       color: #ffffff;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 900;
       padding: 3px 4px;
       border-radius: 6px;
@@ -234,9 +238,9 @@
     .p-absent { background: var(--absent); }
     .muted-dash { color: #64748b; font-weight: 900; font-size: 14px; }
 
-    .table-wrap { overflow-x: auto; max-height: 520px; border-radius: 12px; border: 1.5px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 15px; }
-    th, td { border-bottom: 1px solid #cbd5e1; padding: 11px 9px; text-align: center; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; max-height: 540px; border-radius: 12px; border: 2px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 16px; }
+    th, td { border-bottom: 1px solid #cbd5e1; padding: 12px 10px; text-align: center; white-space: nowrap; }
     th { background: #eef2ff; color: var(--primary-dark); font-weight: 900; }
     .row-absent { background: #fef2f2; }
     .row-late { background: #fffbeb; }
@@ -251,10 +255,10 @@
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
     }
-    .lock-hero h3 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
-    .lock-hero p { margin: 0; color: #e0e7ff; font-size: 15px; font-weight: 700; }
-    #lock-screen button { margin-top: 14px; min-height: 58px; font-size: 20px; background: linear-gradient(135deg, #15803d 0%, #0284c7 100%); }
-    #lock-msg { color: var(--absent); font-size: 15px; font-weight: 900; margin-top: 12px; text-align: center; }
+    .lock-hero h3 { margin: 0 0 6px; font-size: 28px; font-weight: 900; }
+    .lock-hero p { margin: 0; color: #e0e7ff; font-size: 16px; font-weight: 700; }
+    #lock-screen button { margin-top: 14px; min-height: 60px; font-size: 21px; background: linear-gradient(135deg, #15803d 0%, #0284c7 100%); }
+    #lock-msg { color: var(--absent); font-size: 16px; font-weight: 900; margin-top: 12px; text-align: center; }
 
     @media print {
       .top-bar, .view-switch, .controls, .no-print, .kpi-hint { display: none !important; }
@@ -288,17 +292,17 @@
         <button type="button" class="font-btn" onclick="adjustFontSize(-0.08)">A-</button>
         <button type="button" class="font-btn" onclick="adjustFontSize(0.08)">A+</button>
         <button type="button" class="font-btn" onclick="lockAdminSession()">🔒 Lock</button>
-        <span class="admin-badge">Universal</span>
+        <span class="admin-badge">Universal PWA</span>
       </div>
     </div>
 
     <div class="wrap">
       <div class="view-switch">
         <button type="button" class="view-btn active" id="vbtn-cal" onclick="switchView('cal')">📅 Calendar View</button>
-        <button type="button" class="view-btn" id="vbtn-list" onclick="switchView('list')">📋 Daily Report (All Staff)</button>
+        <button type="button" class="view-btn" id="vbtn-list" onclick="switchView('list')">📋 Daily Report</button>
       </div>
 
-      <!-- CALENDAR VIEW -->
+      <!-- TAB 1: CALENDAR VIEW -->
       <div id="view-cal">
         <div class="card">
           <div class="card-head">
@@ -355,11 +359,11 @@
         </div>
       </div>
 
-      <!-- DAILY REPORT (ALL TEACHERS INCLUDING ABSENT) -->
+      <!-- TAB 2: DAILY REPORT (ALL TEACHERS INCLUDING ABSENT) -->
       <div id="view-list" style="display:none;">
         <div class="card">
           <div class="card-head">
-            <h3>📋 Daily Attendance Report (All Teachers)</h3>
+            <h3>📋 Daily Attendance Report (All Staff)</h3>
             <button type="button" class="pdf-btn" onclick="exportAdminPdf('BPS_Admin_Daily_Report')">📄 Export PDF</button>
           </div>
           <div class="controls">
@@ -387,7 +391,6 @@
           </div>
         </div>
 
-        <!-- Daily KPI Cards: In, Out, Late In, Absent -->
         <div class="kpi-grid">
           <div class="kpi-card k-in" id="dkpi-card-IN" onclick="setDailyKpiFilter('IN')">
             <div class="kpi-label">In</div>
@@ -418,6 +421,47 @@
           </table></div>
         </div>
       </div>
+
+      <!-- TAB 3: MONTH-WISE ATTENDANCE RECORD LIST (SINGLE TEACHER OR ALL TEACHERS DATE RANGE) -->
+      <div id="view-monthlist" style="display:none;">
+        <div class="card">
+          <div class="card-head">
+            <h3>📆 Month-Wise Attendance Record List</h3>
+            <button type="button" class="pdf-btn" onclick="exportAdminPdf('BPS_MonthWise_Attendance_List')">📄 Export PDF</button>
+          </div>
+          <div class="controls">
+            <div>
+              <label for="mw-teacher-select">Select Teacher (Single or All)</label>
+              <select id="mw-teacher-select" onchange="loadMonthWiseList()"><option value="All">All Teachers</option></select>
+            </div>
+            <div>
+              <label for="mw-month-input">Quick Month Select</label>
+              <input type="month" id="mw-month-input" onchange="applyMonthToRange()">
+            </div>
+            <div>
+              <label for="mw-from-date">From Date</label>
+              <input type="date" id="mw-from-date" onchange="loadMonthWiseList()">
+            </div>
+            <div>
+              <label for="mw-to-date">To Date</label>
+              <input type="date" id="mw-to-date" onchange="loadMonthWiseList()">
+            </div>
+            <div>
+              <button type="button" onclick="loadMonthWiseList()">📊 Generate List</button>
+            </div>
+          </div>
+          <div id="mw-info-bar" class="info-bar">
+            <span id="mw-info-text">Teacher या All Teachers चुनें और तारीख देखें</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Date</th><th>ID</th><th>Name</th><th>First In</th><th>In Status</th><th>Late</th><th>Last Out</th><th>Out Status</th><th>Pre-Out</th></tr></thead>
+            <tbody id="mw-list-body"><tr><td colspan="9">Loading...</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -428,7 +472,7 @@
     const SESSION_MARK = "BPS_ADMIN_CAL_AUTH_OK_123";
     const HASH_FLAG = "bps_cal_ok=123";
     const now = new Date();
-    let currentFontScale = 1.15;
+    let currentFontScale = 1.32;
     let lastMonthVal = "", lastAttMap = {}, activeKpiFilter = "ALL";
     let allTeachersList = [], dailyCombinedRows = [], activeDailyFilter = "ALL";
 
@@ -436,12 +480,30 @@
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
     }
 
-    const todayIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-    document.getElementById("month-input").value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    const curYm = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    const todayIso = curYm + "-" + String(now.getDate()).padStart(2, "0");
+    const firstIso = curYm + "-01";
+    document.getElementById("month-input").value = curYm;
     document.getElementById("daily-date-input").value = todayIso;
+    document.getElementById("mw-month-input").value = curYm;
+    document.getElementById("mw-from-date").value = firstIso;
+    document.getElementById("mw-to-date").value = todayIso;
+
+    (function injectThirdTabButton() {
+      const sw = document.querySelector(".view-switch");
+      if (sw && !document.getElementById("vbtn-monthlist")) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "view-btn";
+        b.id = "vbtn-monthlist";
+        b.textContent = "📆 Month-Wise List";
+        b.onclick = () => switchView("monthlist");
+        sw.appendChild(b);
+      }
+    })();
 
     function adjustFontSize(delta) {
-      currentFontScale = Math.min(1.42, Math.max(0.95, Number((currentFontScale + delta).toFixed(2))));
+      currentFontScale = Math.min(1.55, Math.max(0.95, Number((currentFontScale + delta).toFixed(2))));
       document.documentElement.style.setProperty("--font-scale", String(currentFontScale));
     }
     function exportAdminPdf(titleText) {
@@ -453,9 +515,14 @@
     function switchView(v) {
       document.getElementById("view-cal").style.display = (v === "cal") ? "block" : "none";
       document.getElementById("view-list").style.display = (v === "list") ? "block" : "none";
+      document.getElementById("view-monthlist").style.display = (v === "monthlist") ? "block" : "none";
       document.getElementById("vbtn-cal").classList.toggle("active", v === "cal");
       document.getElementById("vbtn-list").classList.toggle("active", v === "list");
+      if (document.getElementById("vbtn-monthlist")) {
+        document.getElementById("vbtn-monthlist").classList.toggle("active", v === "monthlist");
+      }
       if (v === "list") loadDailyAllStaff();
+      if (v === "monthlist") loadMonthWiseList();
     }
     function saveAdminSession_() {
       try { window.name = SESSION_MARK; } catch (e) {}
@@ -505,18 +572,69 @@
         .then(r => r.json())
         .then(data => {
           const sel = document.getElementById("teacher-select");
+          const mwSel = document.getElementById("mw-teacher-select");
           allTeachersList = (data && data.teachers) || [];
           sel.innerHTML = "";
+          mwSel.innerHTML = '<option value="All">All Teachers</option>';
           allTeachersList.forEach(t => {
             const opt1 = document.createElement("option");
             opt1.value = t.deviceId;
             opt1.textContent = `${t.name} (ID: ${t.deviceId})`;
             sel.appendChild(opt1);
+
+            const opt2 = document.createElement("option");
+            opt2.value = t.deviceId;
+            opt2.textContent = `${t.name} (ID: ${t.deviceId})`;
+            mwSel.appendChild(opt2);
           });
           if (allTeachersList.length > 0) loadCalendar();
           else document.getElementById("info-text").textContent = "Teachers_Master में कोई शिक्षक नहीं मिला।";
         })
         .catch(err => { document.getElementById("info-text").textContent = "Error loading teachers: " + err; });
+    }
+
+    function applyMonthToRange() {
+      const ym = document.getElementById("mw-month-input").value;
+      if (!/^\d{4}-\d{2}$/.test(ym)) return;
+      const [yStr, mStr] = ym.split("-");
+      const y = parseInt(yStr, 10), m = parseInt(mStr, 10);
+      const lastDay = new Date(y, m, 0).getDate();
+      document.getElementById("mw-from-date").value = `${yStr}-${mStr}-01`;
+      document.getElementById("mw-to-date").value = `${yStr}-${mStr}-${String(lastDay).padStart(2, "0")}`;
+      loadMonthWiseList();
+    }
+
+    function loadMonthWiseList() {
+      const tid = document.getElementById("mw-teacher-select").value || "All";
+      const fromD = document.getElementById("mw-from-date").value;
+      const toD = document.getElementById("mw-to-date").value;
+      const tbody = document.getElementById("mw-list-body");
+      tbody.innerHTML = '<tr><td colspan="9">Loading month-wise records...</td></tr>';
+      fetch(EXEC_URL + "?action=getSalarySummary&fromDate=" + encodeURIComponent(fromD) + "&toDate=" + encodeURIComponent(toD) + "&teacherName=" + encodeURIComponent(tid) + "&_t=" + Date.now(), { mode: "cors" })
+        .then(r => r.json())
+        .then(res => {
+          const rows = (res && res.rows) || [];
+          const tLabel = (tid === "All") ? "All Teachers" : (document.getElementById("mw-teacher-select").selectedOptions[0]?.text || tid);
+          document.getElementById("mw-info-text").textContent = `${tLabel} • ${fromD || "Start"} to ${toD || "End"} • Records: ${rows.length}`;
+          if (rows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9">No attendance records found for selected selection</td></tr>';
+            return;
+          }
+          tbody.innerHTML = rows.map(r =>
+            `<tr>
+              <td>${esc(r.date)}</td>
+              <td><b>${esc(r.id)}</b></td>
+              <td><b>${esc(r.name)}</b></td>
+              <td>${esc(r.firstIn || "-")}</td>
+              <td><b>${esc(r.inStatus || "-")}</b></td>
+              <td>${esc(r.lateMins || "-")}</td>
+              <td>${esc(r.lastOut || "-")}</td>
+              <td><b>${esc(r.outStatus || "-")}</b></td>
+              <td>${esc(r.preOutMins || "-")}</td>
+            </tr>`
+          ).join("");
+        })
+        .catch(err => { tbody.innerHTML = `<tr><td colspan="9">Error: ${esc(err)}</td></tr>`; });
     }
 
     function isoToDmy(isoStr) {
