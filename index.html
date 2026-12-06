@@ -118,30 +118,30 @@
     }
 
     input, select {
-      min-height: 58px;
-      padding: 12px 14px;
+      min-height: 54px;
+      padding: 10px 14px;
       margin-top: 6px;
       border: 2px solid #94a3b8;
       border-radius: 12px;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       width: 100%;
       background: #ffffff;
       color: var(--text-main);
     }
     button {
-      min-height: 56px;
-      padding: 12px 16px;
+      min-height: 54px;
+      padding: 10px 16px;
       background: linear-gradient(135deg, #3730a3, #4f46e5);
       color: #ffffff;
       border: none;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       margin: 4px 2px;
     }
-    button.sm { min-height: 44px; padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+    button.sm { min-height: 42px; padding: 7px 12px; font-size: 14px; border-radius: 10px; }
     .green { background: linear-gradient(135deg, #15803d, #16a34a); }
     .red { background: linear-gradient(135deg, #b91c1c, #dc2626); }
     .orange { background: linear-gradient(135deg, #b45309, #d97706); }
@@ -233,7 +233,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
     }
     .bnav-btn span.ico { font-size: 22px; }
@@ -246,16 +246,27 @@
       border: 2px solid var(--border-color);
       border-radius: 16px;
     }
-    .section h3 { margin: 0 0 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; font-size: 21px; font-weight: 900; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .sec-head h3 { margin: 0; font-size: 21px; font-weight: 900; }
     .sub-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
     .sub-box h4 { margin: 0 0 10px; font-size: 17px; font-weight: 900; color: var(--primary-dark); }
-    .filter-bar { display: grid; grid-template-columns: 1fr; gap: 12px; background: #f1f5f9; padding: 12px; border-radius: 14px; margin-bottom: 12px; }
-    .filter-bar label, .form-grid label { font-size: 15px; font-weight: 800; display: flex; flex-direction: column; color: var(--text-muted); }
+    .filter-bar { display: grid; grid-template-columns: 1fr; gap: 10px; background: #f1f5f9; padding: 12px; border-radius: 14px; margin-bottom: 12px; }
+    @media (min-width: 720px) { .filter-bar { grid-template-columns: repeat(2, 1fr); } }
+    .filter-bar label, .form-grid label { font-size: 14px; font-weight: 800; display: flex; flex-direction: column; color: var(--text-muted); }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 720px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 16px; }
-    th, td { border-bottom: 1px solid #cbd5e1; padding: 12px 10px; text-align: center; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 15px; }
+    th, td { border-bottom: 1px solid #cbd5e1; padding: 11px 9px; text-align: center; white-space: nowrap; }
     th { background: #eef2ff; color: var(--primary-dark); font-weight: 900; }
     .wrap { overflow-x: auto; max-height: 520px; border-radius: 14px; border: 2px solid var(--border-color); }
 
@@ -301,6 +312,14 @@
     .check-inline { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; margin-bottom: 10px; cursor: pointer; }
     .check-inline input[type="checkbox"] { width: 24px; height: 24px; min-height: 24px; margin: 0; }
     .chk-cell { width: 24px; height: 24px; min-height: 24px; margin: 0 auto; cursor: pointer; }
+
+    @media print {
+      .portal-header, .main-nav-tabs, .bottom-app-nav, .filter-bar, .no-print, #msg, .kpi-container { display: none !important; }
+      body, .container, .section { background: #ffffff !important; padding: 0 !important; margin: 0 !important; border: none !important; }
+      .wrap { max-height: none !important; overflow: visible !important; border: none !important; }
+      table { font-size: 12px !important; }
+      th, td { padding: 6px !important; white-space: normal !important; }
+    }
   </style>
 </head>
 <body>
@@ -348,6 +367,7 @@
 
     <div class="main-nav-tabs">
       <button class="nav-tab-btn active" id="ntab-1" onclick="switchMainTab(1)">📊 Report</button>
+      <button class="nav-tab-btn" id="ntab-3" onclick="switchMainTab(3)">💰 Salary (In-Out)</button>
       <button class="nav-tab-btn" id="ntab-7" onclick="switchMainTab(7)">📅 Calendar</button>
       <button class="nav-tab-btn" id="ntab-5" onclick="switchMainTab(5)">👥 Staff & Groups</button>
       <button class="nav-tab-btn" id="ntab-6" onclick="switchMainTab(6)">⚙️ Settings</button>
@@ -355,8 +375,13 @@
 
     <!-- TAB 1: REPORT -->
     <div class="section" id="main-section-1">
-      <h3>📊 Master Report (Logs)</h3>
+      <div class="sec-head">
+        <h3>📊 Master Report (Logs)</h3>
+        <button type="button" class="sm sky no-print" onclick="exportCurrentPdf('BPS_Master_Report')">📄 Export PDF</button>
+      </div>
       <div class="filter-bar">
+        <label>From Date <input type="date" id="log-from-date" onchange="renderLogs()"></label>
+        <label>To Date <input type="date" id="log-to-date" onchange="renderLogs()"></label>
         <label>Status <select id="log-filter-status" onchange="renderLogs()">
           <option value="All">All Status</option>
           <option value="In">In</option>
@@ -368,15 +393,41 @@
         </select></label>
         <label>Search <input type="text" id="log-search" placeholder="Search ID, Name..." oninput="renderLogs()"></label>
       </div>
+      <div class="no-print" style="margin-bottom:10px;">
+        <button type="button" class="sm grey" onclick="clearLogFilters()">↺ Clear Dates</button>
+      </div>
       <div class="wrap"><table>
         <thead><tr><th>Date</th><th>Time</th><th>ID</th><th>Name</th><th>Mobile</th><th>Type</th><th>Status</th><th>Mode</th><th>Remarks</th></tr></thead>
         <tbody id="log-table-body"></tbody>
       </table></div>
     </div>
 
+    <!-- TAB 3: SALARY / DAILY SUMMARY (IN-OUT) -->
+    <div class="section hidden" id="main-section-3">
+      <div class="sec-head">
+        <h3>💰 Salary / Daily Attendance (In-Out)</h3>
+        <button type="button" class="sm sky no-print" onclick="exportCurrentPdf('BPS_Daily_Salary_InOut')">📄 Export PDF</button>
+      </div>
+      <div class="filter-bar">
+        <label>From Date <input type="date" id="sal-from-date" onchange="loadSalarySummary()"></label>
+        <label>To Date <input type="date" id="sal-to-date" onchange="loadSalarySummary()"></label>
+        <label>Select Teacher <select id="sal-teacher-select" onchange="loadSalarySummary()"><option value="All">All Teachers</option></select></label>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" class="green" style="width:100%;" onclick="loadSalarySummary()">🔍 Get Daily Summary</button>
+        </div>
+      </div>
+      <div class="wrap"><table>
+        <thead><tr><th>Date</th><th>ID</th><th>Name</th><th>First In</th><th>In Status</th><th>Late</th><th>Last Out</th><th>Out Status</th><th>Pre-Out</th></tr></thead>
+        <tbody id="salary-table-body"><tr><td colspan="9">Loading...</td></tr></tbody>
+      </table></div>
+    </div>
+
     <!-- TAB 7: CALENDAR -->
     <div class="section hidden" id="main-section-7">
-      <h3>📅 Monthly Calendar Attendance</h3>
+      <div class="sec-head">
+        <h3>📅 Monthly Calendar Attendance</h3>
+        <button type="button" class="sm sky no-print" onclick="exportCurrentPdf('BPS_Teacher_Calendar')">📄 Export PDF</button>
+      </div>
       <div class="filter-bar">
         <label>Select Teacher <select id="calendar-teacher-select" onchange="loadCalendarData()"></select></label>
         <label>Select Month <input type="month" id="calendar-selected-month" onchange="loadCalendarData()"></label>
@@ -385,7 +436,7 @@
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
         <div id="teacher-name-box" style="font-weight:900; color:var(--primary-dark);">शिक्षक और महीना चुनकर Get दबाएं</div>
-        <button type="button" class="sm grey" onclick="setTeacherKpiFilter('ALL')">Show All Days</button>
+        <button type="button" class="sm grey no-print" onclick="setTeacherKpiFilter('ALL')">Show All Days</button>
       </div>
 
       <div class="t-kpi-grid">
@@ -564,15 +615,15 @@
 
   <nav id="bottom-app-nav" class="bottom-app-nav hidden">
     <button type="button" class="bnav-btn active" id="bnav-1" onclick="switchMainTab(1)"><span class="ico">📊</span>Report</button>
+    <button type="button" class="bnav-btn" id="bnav-3" onclick="switchMainTab(3)"><span class="ico">💰</span>Salary</button>
     <button type="button" class="bnav-btn" id="bnav-7" onclick="switchMainTab(7)"><span class="ico">📅</span>Cal</button>
     <button type="button" class="bnav-btn" id="bnav-5" onclick="switchMainTab(5)"><span class="ico">👥</span>Staff</button>
     <button type="button" class="bnav-btn" id="bnav-6" onclick="switchMainTab(6)"><span class="ico">⚙️</span>Set</button>
-    <button type="button" class="bnav-btn" onclick="logoutPortal()"><span class="ico">🔒</span>Lock</button>
   </nav>
 </div>
 
 <script>
-  const EXEC_URL = "https://script.google.com/macros/s/AKfycby7r-bGR5_mBRebrWWU9TooMEN0bnyrG_XL985szCHd0gQ7IVdi7kOIGL61bghVebTMjg/exec";
+  const EXEC_URL = "https://script.google.com/macros/s/AKfycbwn7aamcT4C7L56FFCBlbHIKxZXVIpmFVX-wdEibmOQaMcFBCJHP4TWylDAtqirItxb/exec";
   const PORTAL_AUTH_KEY = "bps_master_portal_auth_v1";
   let teachersData = [], logsData = [], groupsData = [], universalDevicesData = [];
   let currentFontScale = 1.32;
@@ -593,6 +644,12 @@
   function adjustFontSize(d) {
     currentFontScale = Math.min(1.55, Math.max(1.0, Number((currentFontScale + d).toFixed(2))));
     document.documentElement.style.setProperty("--font-scale", String(currentFontScale));
+  }
+  function exportCurrentPdf(titleText) {
+    const prevTitle = document.title;
+    if (titleText) document.title = titleText;
+    window.print();
+    setTimeout(() => { document.title = prevTitle; }, 600);
   }
 
   (function buildContactInputs() {
@@ -631,7 +688,11 @@
     $("bottom-app-nav").classList.remove("hidden");
     $("settings-admin-cal-url").innerText = getAdminCalendarUrl_();
     const d = new Date();
+    const todayIso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const firstOfMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-01";
     $("calendar-selected-month").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    $("sal-from-date").value = firstOfMonth;
+    $("sal-to-date").value = todayIso;
     loadDashboard();
   }
 
@@ -643,18 +704,12 @@
       $("error-msg").innerText = "Incorrect Password!";
     }
   }
-  function logoutPortal() {
-    try { localStorage.removeItem(PORTAL_AUTH_KEY); } catch (e) {}
-    $("dashboard").classList.add("hidden");
-    $("bottom-app-nav").classList.add("hidden");
-    $("login-box").classList.remove("hidden");
-  }
   (function initAuth() {
     try { if (localStorage.getItem(PORTAL_AUTH_KEY) === "1") showDashboardView_(); } catch (e) {}
   })();
 
   function switchMainTab(n) {
-    [1, 5, 6, 7].forEach(i => {
+    [1, 3, 5, 6, 7].forEach(i => {
       if ($("main-section-" + i)) $("main-section-" + i).classList.add("hidden");
       if ($("ntab-" + i)) $("ntab-" + i).classList.remove("active");
       if ($("bnav-" + i)) $("bnav-" + i).classList.remove("active");
@@ -663,6 +718,7 @@
     $("ntab-" + n).classList.add("active");
     if ($("bnav-" + n)) $("bnav-" + n).classList.add("active");
     if (n === 7) loadCalendarData();
+    if (n === 3) loadSalarySummary();
   }
 
   function filterByKpi(type) {
@@ -670,6 +726,14 @@
     document.querySelectorAll(".kpi-card").forEach(c => c.classList.remove("active-kpi"));
     if ($("top-kpi-" + type)) $("top-kpi-" + type).classList.add("active-kpi");
     $("log-filter-status").value = type;
+    renderLogs();
+  }
+
+  function clearLogFilters() {
+    $("log-from-date").value = "";
+    $("log-to-date").value = "";
+    $("log-filter-status").value = "All";
+    $("log-search").value = "";
     renderLogs();
   }
 
@@ -875,7 +939,9 @@
         $("kpi-preexit").innerText = data.kpi.preExit;
         $("kpi-nofinalout").innerText = data.kpi.noFinalOut || 0;
 
-        $("calendar-teacher-select").innerHTML = teachersData.map(t => `<option value="${esc(t.deviceId)}">${esc(t.name)} (ID: ${esc(t.deviceId)})</option>`).join("");
+        const tOpts = teachersData.map(t => `<option value="${esc(t.deviceId)}">${esc(t.name)} (ID: ${esc(t.deviceId)})</option>`).join("");
+        $("calendar-teacher-select").innerHTML = tOpts;
+        $("sal-teacher-select").innerHTML = '<option value="All">All Teachers</option>' + tOpts;
 
         const groupOpts = '<option value="Default">Default</option>' + groupsData.map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join("");
         $("t-group").innerHTML = groupOpts;
@@ -921,13 +987,49 @@
   function renderLogs() {
     const q = ($("log-search").value || "").toLowerCase();
     const fStatus = $("log-filter-status").value;
+    const fromD = $("log-from-date").value;
+    const toD = $("log-to-date").value;
     let h = "";
     logsData.forEach(r => {
+      if (fromD && r.isoDate && r.isoDate < fromD) return;
+      if (toD && r.isoDate && r.isoDate > toD) return;
       if (fStatus !== "All" && fStatus !== "Absent" && fStatus !== "NoFinalOut" && String(r.status || "").indexOf(fStatus) < 0) return;
       if (q && (r.name + " " + r.id + " " + r.status).toLowerCase().indexOf(q) < 0) return;
       h += `<tr><td>${esc(r.date)}</td><td>${esc(r.time)}</td><td><b>${esc(r.id)}</b></td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.type)}</td><td><b>${esc(r.status)}</b></td><td>${esc(r.mode)}</td><td>${esc(r.remarks || "-")}</td></tr>`;
     });
     $("log-table-body").innerHTML = h || '<tr><td colspan="9">No records found</td></tr>';
+  }
+
+  function loadSalarySummary() {
+    const fromD = $("sal-from-date").value;
+    const toD = $("sal-to-date").value;
+    const tid = $("sal-teacher-select").value || "All";
+    $("salary-table-body").innerHTML = '<tr><td colspan="9">Loading daily summary...</td></tr>';
+    fetch(EXEC_URL + "?action=getSalarySummary&fromDate=" + encodeURIComponent(fromD) + "&toDate=" + encodeURIComponent(toD) + "&teacherName=" + encodeURIComponent(tid) + "&_t=" + Date.now(), { mode: "cors" })
+      .then(r => r.json())
+      .then(res => {
+        const rows = (res && res.rows) || [];
+        if (rows.length === 0) {
+          $("salary-table-body").innerHTML = '<tr><td colspan="9">No daily summary records found</td></tr>';
+          return;
+        }
+        $("salary-table-body").innerHTML = rows.map(r =>
+          `<tr>
+            <td>${esc(r.date)}</td>
+            <td><b>${esc(r.id)}</b></td>
+            <td>${esc(r.name)}</td>
+            <td>${esc(r.firstIn || "-")}</td>
+            <td><b>${esc(r.inStatus || "-")}</b></td>
+            <td>${esc(r.lateMins || "-")}</td>
+            <td>${esc(r.lastOut || "-")}</td>
+            <td><b>${esc(r.outStatus || "-")}</b></td>
+            <td>${esc(r.preOutMins || "-")}</td>
+          </tr>`
+        ).join("");
+      })
+      .catch(err => {
+        $("salary-table-body").innerHTML = `<tr><td colspan="9">Error: ${esc(err)}</td></tr>`;
+      });
   }
 
   function setTeacherKpiFilter(key) {
