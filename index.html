@@ -14,6 +14,15 @@
       --primary: #4f46e5;
       --primary-dark: #312e81;
       --accent: #0284c7;
+      --c-date: #1d4ed8;
+      --c-time: #0f766e;
+      --c-id: #312e81;
+      --c-name: #6d28d9;
+      --c-in: #15803d;
+      --c-out: #0369a1;
+      --c-late: #b45309;
+      --c-preout: #c2410c;
+      --c-absent: #b91c1c;
       --success: #15803d;
       --success-bg: #dcfce7;
       --danger: #b91c1c;
@@ -26,7 +35,7 @@
       --preout-bg: #ffedd5;
       --bg-color: #f8fafc;
       --card-bg: #ffffff;
-      --text-main: #0f172a;
+      --text-main: #1e1b4b;
       --text-muted: #334155;
       --border-color: #cbd5e1;
       --font-scale: 1.32;
@@ -42,6 +51,7 @@
       color: var(--text-main);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: calc(18px * var(--font-scale));
+      font-weight: 800;
       line-height: 1.5;
       overflow-x: hidden;
     }
@@ -85,7 +95,7 @@
     }
     .login-icon img { width: 100%; height: 100%; object-fit: cover; }
     .login-hero-banner h2 { margin: 0 0 6px; font-size: 28px; font-weight: 900; }
-    .login-hero-banner p { margin: 0; color: #e0e7ff; font-size: 16px; font-weight: 700; }
+    .login-hero-banner p { margin: 0; color: #e0e7ff; font-size: 16px; font-weight: 800; }
     .login-form-wrap { padding: 18px 12px; }
     .login-card-inner {
       background: #ffffff;
@@ -102,7 +112,7 @@
       border: 2px solid #6366f1;
       border-radius: 14px;
       font-size: 22px;
-      font-weight: 800;
+      font-weight: 900;
       background: #f8fafc;
     }
     #login-box button {
@@ -124,7 +134,7 @@
       border: 2px solid #94a3b8;
       border-radius: 12px;
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 800;
       width: 100%;
       background: #ffffff;
       color: var(--text-main);
@@ -136,12 +146,12 @@
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 16px;
       cursor: pointer;
       margin: 4px 2px;
     }
-    button.sm { min-height: 42px; padding: 7px 12px; font-size: 14px; border-radius: 10px; }
+    button.sm { min-height: 42px; padding: 7px 12px; font-size: 14px; border-radius: 10px; font-weight: 900; }
     .green { background: linear-gradient(135deg, #15803d, #16a34a); }
     .red { background: linear-gradient(135deg, #b91c1c, #dc2626); }
     .orange { background: linear-gradient(135deg, #b45309, #d97706); }
@@ -162,7 +172,7 @@
       gap: 8px;
     }
     .portal-header h2 { margin: 0; font-size: 20px; font-weight: 900; }
-    .portal-sub { font-size: 13px; color: #e0e7ff; font-weight: 700; }
+    .portal-sub { font-size: 13px; color: #e0e7ff; font-weight: 800; }
     .header-actions { display: flex; align-items: center; gap: 6px; }
     .font-btn {
       min-height: 44px;
@@ -176,7 +186,7 @@
       font-size: 16px;
       font-weight: 900;
     }
-    .portal-header button.grey { min-height: 44px; background: rgba(255,255,255,0.26); padding: 6px 12px; font-size: 15px; margin: 0; }
+    .portal-header button.grey { min-height: 44px; background: rgba(255,255,255,0.26); padding: 6px 12px; font-size: 15px; margin: 0; font-weight: 900; }
 
     .kpi-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
     .kpi-card {
@@ -189,15 +199,15 @@
     }
     .kpi-card:last-child { grid-column: span 2; background: var(--preout-bg); border-color: #fdba74; }
     .kpi-card.active-kpi { border: 3px solid var(--primary-dark); background: #eef2ff; }
-    .kpi-card h3 { margin: 0; font-size: 14px; color: var(--text-muted); text-transform: uppercase; font-weight: 900; }
-    .kpi-card p { font-size: 34px; font-weight: 900; color: var(--primary-dark); margin: 4px 0 0; }
+    .kpi-card h3 { margin: 0; font-size: 14px; color: var(--c-name); text-transform: uppercase; font-weight: 900; }
+    .kpi-card p { font-size: 34px; font-weight: 900; color: var(--c-date); margin: 4px 0 0; }
 
     .main-nav-tabs { display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 6px; }
     .nav-tab-btn {
       min-height: 50px;
       background: #ffffff;
-      color: var(--text-main);
-      font-weight: 800;
+      color: var(--primary-dark);
+      font-weight: 900;
       font-size: 15px;
       border-radius: 999px;
       border: 2px solid var(--border-color);
@@ -223,7 +233,7 @@
     .bnav-btn {
       min-height: 62px;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--c-name);
       border: none;
       margin: 0;
       padding: 4px 2px;
@@ -234,10 +244,10 @@
       justify-content: center;
       gap: 3px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
     }
     .bnav-btn span.ico { font-size: 22px; }
-    .bnav-btn.active { background: #eef2ff; color: var(--primary-dark); }
+    .bnav-btn.active { background: #eef2ff; color: var(--c-date); }
 
     .section {
       padding: 14px 12px;
@@ -256,35 +266,53 @@
       padding-bottom: 8px;
       margin-bottom: 12px;
     }
-    .sec-head h3 { margin: 0; font-size: 21px; font-weight: 900; }
+    .sec-head h3 { margin: 0; font-size: 21px; font-weight: 900; color: var(--c-name); }
     .sub-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .sub-box h4 { margin: 0 0 10px; font-size: 17px; font-weight: 900; color: var(--primary-dark); }
+    .sub-box h4 { margin: 0 0 10px; font-size: 17px; font-weight: 900; color: var(--c-date); }
     .filter-bar { display: grid; grid-template-columns: 1fr; gap: 10px; background: #f1f5f9; padding: 12px; border-radius: 14px; margin-bottom: 12px; }
     @media (min-width: 720px) { .filter-bar { grid-template-columns: repeat(2, 1fr); } }
-    .filter-bar label, .form-grid label { font-size: 14px; font-weight: 800; display: flex; flex-direction: column; color: var(--text-muted); }
+    .filter-bar label, .form-grid label { font-size: 14px; font-weight: 900; display: flex; flex-direction: column; color: var(--c-date); }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 720px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 15px; }
-    th, td { border-bottom: 1px solid #cbd5e1; padding: 11px 9px; text-align: center; white-space: nowrap; }
-    th { background: #eef2ff; color: var(--primary-dark); font-weight: 900; }
+    /* Bold & Colorful Report Tables */
+    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 16px; font-weight: 800; }
+    th, td { border-bottom: 1.5px solid #cbd5e1; padding: 11px 9px; text-align: center; white-space: nowrap; font-weight: 800; }
+    th { background: #eef2ff; color: var(--c-name); font-weight: 900; }
+    .col-date { color: var(--c-date); font-weight: 900; }
+    .col-time { color: var(--c-time); font-weight: 900; }
+    .col-id { color: var(--c-id); font-weight: 900; }
+    .col-name { color: var(--c-name); font-weight: 900; }
+    .col-in { color: var(--c-in); font-weight: 900; }
+    .col-out { color: var(--c-out); font-weight: 900; }
+    .col-late { color: var(--c-late); font-weight: 900; }
+    .col-preout { color: var(--c-preout); font-weight: 900; }
+    .col-absent { color: var(--c-absent); font-weight: 900; }
+    .row-in { background: #f0fdf4; }
+    .row-late { background: #fffbeb; }
+    .row-out { background: #f0f9ff; }
+    .row-absent { background: #fef2f2; }
     .wrap { overflow-x: auto; max-height: 520px; border-radius: 14px; border: 2px solid var(--border-color); }
 
-    #msg { padding: 14px 16px; margin-bottom: 10px; border-radius: 14px; display: none; font-weight: 800; font-size: 16px; }
-    #msg.err { background: var(--danger-bg); color: #7f1d1d; display: block; }
-    #msg.info { background: var(--success-bg); color: #14532d; display: block; }
+    #msg { padding: 14px 16px; margin-bottom: 10px; border-radius: 14px; display: none; font-weight: 900; font-size: 16px; }
+    #msg.err { background: var(--danger-bg); color: var(--c-absent); display: block; }
+    #msg.info { background: var(--success-bg); color: var(--c-in); display: block; }
 
     .t-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 14px; }
     @media (min-width: 720px) { .t-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .t-kpi-card { border-radius: 16px; padding: 14px 10px; text-align: center; border: 2px solid var(--border-color); cursor: pointer; user-select: none; }
     .t-kpi-present { background: var(--success-bg); border-color: #4ade80; }
+    .t-kpi-present .t-kpi-label, .t-kpi-present .t-kpi-val { color: var(--c-in); }
     .t-kpi-absent { background: var(--danger-bg); border-color: #f87171; }
+    .t-kpi-absent .t-kpi-label, .t-kpi-absent .t-kpi-val { color: var(--c-absent); }
     .t-kpi-late { background: var(--warning-bg); border-color: #fbbf24; }
+    .t-kpi-late .t-kpi-label, .t-kpi-late .t-kpi-val { color: var(--c-late); }
     .t-kpi-preout { background: var(--preout-bg); border-color: #fb923c; }
+    .t-kpi-preout .t-kpi-label, .t-kpi-preout .t-kpi-val { color: var(--c-preout); }
     .t-kpi-card.active-tkpi { border: 3px solid var(--primary-dark); box-shadow: 0 6px 16px rgba(49, 46, 129, 0.22); }
     .t-kpi-label { font-size: 14px; font-weight: 900; text-transform: uppercase; }
-    .t-kpi-val { font-size: 32px; font-weight: 900; margin-top: 4px; color: var(--text-main); }
-    .t-kpi-sub { font-size: 13px; font-weight: 800; color: var(--text-muted); }
+    .t-kpi-val { font-size: 32px; font-weight: 900; margin-top: 4px; }
+    .t-kpi-sub { font-size: 13px; font-weight: 800; color: var(--c-name); }
 
     .calendar-container { background: #ffffff; padding: 12px; border-radius: 16px; border: 2px solid var(--border-color); }
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
@@ -292,24 +320,26 @@
     .day-cell { min-height: 106px; background: #f8fafc; border: 2px solid #94a3b8; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .day-cell.dimmed { opacity: 0.22; }
     .day-cell.highlighted { box-shadow: 0 0 0 3px var(--primary-dark); }
-    .day-num { font-weight: 900; font-size: 19px; }
+    .day-num { font-weight: 900; font-size: 19px; color: var(--c-date); }
     .badge { padding: 5px 6px; border-radius: 7px; font-size: 12px; font-weight: 900; color: #ffffff; width: 100%; line-height: 1.25; word-break: break-word; }
-    .bg-in { background: var(--success); }
-    .bg-late { background: var(--warning); }
-    .bg-exit { background: var(--info); }
-    .bg-preout { background: var(--preout); }
-    .bg-absent { background: var(--danger); }
+    .bg-in { background: var(--c-in); }
+    .bg-late { background: var(--c-late); }
+    .bg-exit { background: var(--c-out); }
+    .bg-preout { background: var(--c-preout); }
+    .bg-absent { background: var(--c-absent); }
 
     .settings-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
     .kiosk-card { background: #eef2ff; border: 2px solid #c7d2fe; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .gps-box { background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .gps-box h4 { margin: 0 0 10px; font-size: 17px; font-weight: 900; color: var(--c-out); }
     .admin-contacts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; }
     @media (min-width: 768px) { .admin-contacts-grid { grid-template-columns: repeat(2, 1fr); } }
     .admin-contact-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px; }
-    .admin-contact-box h4 { margin: 0 0 10px; font-size: 16px; font-weight: 900; color: var(--primary-dark); }
+    .admin-contact-box h4 { margin: 0 0 10px; font-size: 16px; font-weight: 900; color: var(--c-name); }
     .contact-row { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 8px; margin-bottom: 10px; }
     .contact-idx { font-size: 14px; font-weight: 900; color: #ffffff; background: var(--primary); border-radius: 9px; height: 42px; display: flex; align-items: center; justify-content: center; }
-    .check-inline { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; margin-bottom: 10px; cursor: pointer; }
+    .check-inline { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; margin-bottom: 10px; cursor: pointer; color: var(--c-name); }
     .check-inline input[type="checkbox"] { width: 24px; height: 24px; min-height: 24px; margin: 0; }
     .chk-cell { width: 24px; height: 24px; min-height: 24px; margin: 0 auto; cursor: pointer; }
 
@@ -317,8 +347,8 @@
       .portal-header, .main-nav-tabs, .bottom-app-nav, .filter-bar, .no-print, #msg, .kpi-container { display: none !important; }
       body, .container, .section { background: #ffffff !important; padding: 0 !important; margin: 0 !important; border: none !important; }
       .wrap { max-height: none !important; overflow: visible !important; border: none !important; }
-      table { font-size: 12px !important; }
-      th, td { padding: 6px !important; white-space: normal !important; }
+      table { font-size: 13px !important; font-weight: 800 !important; }
+      th, td { padding: 7px !important; white-space: normal !important; font-weight: 800 !important; }
     }
   </style>
 </head>
@@ -337,7 +367,7 @@
         <label class="login-label" for="password">🔐 Master Password</label>
         <input type="password" id="password" placeholder="Enter Master Password" onkeydown="if(event.key==='Enter')checkLogin()">
         <button onclick="checkLogin()">🚀 Login to Portal</button>
-        <p id="error-msg" style="color:var(--danger); font-size:17px; font-weight:800; margin-top:12px;"></p>
+        <p id="error-msg" style="color:var(--c-absent); font-size:17px; font-weight:900; margin-top:12px;"></p>
       </div>
     </div>
   </div>
@@ -358,11 +388,11 @@
     <div id="msg"></div>
 
     <div class="kpi-container">
-      <div class="kpi-card" id="top-kpi-In" onclick="filterByKpi('In')"><h3>Today In</h3><p id="kpi-in">0</p></div>
-      <div class="kpi-card" id="top-kpi-Late" onclick="filterByKpi('Late')"><h3>Today Late</h3><p id="kpi-late">0</p></div>
-      <div class="kpi-card" id="top-kpi-Absent" onclick="filterByKpi('Absent')"><h3>Today Absent</h3><p id="kpi-absent">0</p></div>
-      <div class="kpi-card" id="top-kpi-Exited" onclick="filterByKpi('Exited')"><h3>Pre-Exit / Exited</h3><p id="kpi-preexit">0</p></div>
-      <div class="kpi-card" id="top-kpi-NoFinalOut" onclick="filterByKpi('NoFinalOut')"><h3>No Final Out (Inside)</h3><p id="kpi-nofinalout" style="color:var(--preout);">0</p></div>
+      <div class="kpi-card" id="top-kpi-In" onclick="filterByKpi('In')"><h3>Today In</h3><p id="kpi-in" style="color:var(--c-in);">0</p></div>
+      <div class="kpi-card" id="top-kpi-Late" onclick="filterByKpi('Late')"><h3>Today Late</h3><p id="kpi-late" style="color:var(--c-late);">0</p></div>
+      <div class="kpi-card" id="top-kpi-Absent" onclick="filterByKpi('Absent')"><h3>Today Absent</h3><p id="kpi-absent" style="color:var(--c-absent);">0</p></div>
+      <div class="kpi-card" id="top-kpi-Exited" onclick="filterByKpi('Exited')"><h3>Pre-Exit / Exited</h3><p id="kpi-preexit" style="color:var(--c-out);">0</p></div>
+      <div class="kpi-card" id="top-kpi-NoFinalOut" onclick="filterByKpi('NoFinalOut')"><h3>No Final Out (Inside)</h3><p id="kpi-nofinalout" style="color:var(--c-preout);">0</p></div>
     </div>
 
     <div class="main-nav-tabs">
@@ -435,7 +465,7 @@
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <div id="teacher-name-box" style="font-weight:900; color:var(--primary-dark);">शिक्षक और महीना चुनकर Get दबाएं</div>
+        <div id="teacher-name-box" style="font-weight:900; color:var(--c-name);">शिक्षक और महीना चुनकर Get दबाएं</div>
         <button type="button" class="sm grey no-print" onclick="setTeacherKpiFilter('ALL')">Show All Days</button>
       </div>
 
@@ -524,8 +554,8 @@
     <div class="section hidden" id="main-section-6">
       <h3>⚙️ System & Notification Settings</h3>
       <div class="kiosk-card" style="background:#f0fdf4; border-color:#86efac;">
-        <div style="font-size:15px; font-weight:900; color:#14532d; margin-bottom:6px;">🗓️ Admin Universal Calendar Link (Password: 123)</div>
-        <div id="settings-admin-cal-url" style="font-size:13px; font-weight:700; background:#fff; border:1.5px solid #86efac; border-radius:10px; padding:10px; word-break:break-all; margin-bottom:8px;"></div>
+        <div style="font-size:15px; font-weight:900; color:var(--c-in); margin-bottom:6px;">🗓️ Admin Universal Calendar Link (Password: 123)</div>
+        <div id="settings-admin-cal-url" style="font-size:13px; font-weight:800; background:#fff; border:1.5px solid #86efac; border-radius:10px; padding:10px; word-break:break-all; margin-bottom:8px; color:var(--c-date);"></div>
         <button type="button" class="sm sky" onclick="copyAdminCalendarLink()">📋 Copy Admin Link</button>
         <button type="button" class="sm green" onclick="openAdminCalendarLink()">↗ Open Admin Cal</button>
       </div>
@@ -533,20 +563,34 @@
       <div class="kiosk-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
-            <div style="font-size:15px; font-weight:900; color:var(--primary-dark);">🔢 4-Digit Temporary Universal PIN (12 Hours)</div>
-            <div style="font-size:13px; color:var(--text-muted);">एक बार इस्तेमाल या 12 घंटे बाद अपने आप नया पिन बनता है</div>
+            <div style="font-size:15px; font-weight:900; color:var(--c-name);">🔢 4-Digit Temporary Universal PIN (12 Hours)</div>
+            <div style="font-size:13px; font-weight:800; color:var(--c-time);">एक बार इस्तेमाल या 12 घंटे बाद अपने आप नया पिन बनता है</div>
           </div>
           <button type="button" class="sm orange" onclick="regenerateTempPinFromPortal()">🔄 Generate New PIN</button>
         </div>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <div style="background:#ffffff; border:2px solid var(--primary); border-radius:12px; padding:10px 18px; text-align:center;">
-            <div style="font-size:11px; font-weight:800; color:var(--text-muted);">ACTIVE PIN</div>
-            <div id="temp-pin-display" style="font-size:28px; font-weight:900; letter-spacing:5px; color:var(--primary-dark);">----</div>
+            <div style="font-size:11px; font-weight:900; color:var(--c-name);">ACTIVE PIN</div>
+            <div id="temp-pin-display" style="font-size:28px; font-weight:900; letter-spacing:5px; color:var(--c-date);">----</div>
           </div>
-          <div style="font-size:14px; font-weight:700; color:var(--text-muted);">
-            <div><b>Expires At:</b> <span id="temp-pin-expiry">-</span></div>
+          <div style="font-size:14px; font-weight:800; color:var(--c-name);">
+            <div><b>Expires At:</b> <span id="temp-pin-expiry" style="color:var(--c-out);">-</span></div>
           </div>
         </div>
+      </div>
+
+      <!-- School GPS Coordinates + Fetch Current Location Button -->
+      <div class="gps-box">
+        <h4>📍 School GPS Coordinates & Campus Radius</h4>
+        <div class="settings-grid">
+          <label>School Latitude <input type="text" id="st-school-lat" placeholder="26.5833"></label>
+          <label>School Longitude <input type="text" id="st-school-lng" placeholder="85.5167"></label>
+          <label>GPS Radius (Meters) <input type="number" id="st-gps-radius" value="30"></label>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="sky" style="width:100%;" onclick="fetchCurrentSchoolLocation()">📍 Fetch Current Location</button>
+          </div>
+        </div>
+        <div id="gps-status-text" style="margin-top:8px; font-size:13px; font-weight:900; color:var(--c-out);"></div>
       </div>
 
       <div class="sub-box">
@@ -580,9 +624,6 @@
         <label>WhatsApp Phone Number ID <input type="text" id="st-wa-phone-id" placeholder="Phone Number ID"></label>
         <label>School WhatsApp Number <input type="text" id="st-school-phone" placeholder="91..."></label>
         <label>WABA ID <input type="text" id="st-waba-id" placeholder="WhatsApp Business Account ID"></label>
-        <label>School Latitude <input type="text" id="st-school-lat" placeholder="26.5833"></label>
-        <label>School Longitude <input type="text" id="st-school-lng" placeholder="85.5167"></label>
-        <label>GPS Radius (Meters) <input type="number" id="st-gps-radius" value="30"></label>
         <label>Kiosk Attendance Mode <select id="st-kiosk-mode">
           <option value="Universal_And_Teacher">Universal & Teacher Kiosk</option>
           <option value="Universal_Only">Universal Kiosk Only</option>
@@ -623,7 +664,7 @@
 </div>
 
 <script>
-  const EXEC_URL = "https://script.google.com/macros/s/AKfycby7r-bGR5_mBRebrWWU9TooMEN0bnyrG_XL985szCHd0gQ7IVdi7kOIGL61bghVebTMjg/exec";
+  const EXEC_URL = "https://script.google.com/macros/s/AKfycbwn7aamcT4C7L56FFCBlbHIKxZXVIpmFVX-wdEibmOQaMcFBCJHP4TWylDAtqirItxb/exec";
   const PORTAL_AUTH_KEY = "bps_master_portal_auth_v1";
   let teachersData = [], logsData = [], groupsData = [], universalDevicesData = [];
   let currentFontScale = 1.32;
@@ -650,6 +691,32 @@
     if (titleText) document.title = titleText;
     window.print();
     setTimeout(() => { document.title = prevTitle; }, 600);
+  }
+
+  function fetchCurrentSchoolLocation() {
+    if (!navigator.geolocation) {
+      $("gps-status-text").style.color = "var(--c-absent)";
+      $("gps-status-text").innerText = "इस ब्राउज़र में GPS/Geolocation उपलब्ध नहीं है।";
+      return;
+    }
+    $("gps-status-text").style.color = "var(--c-out)";
+    $("gps-status-text").innerText = "📍 Current GPS location fetch हो रही है...";
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const lat = Number(pos.coords.latitude).toFixed(6);
+        const lng = Number(pos.coords.longitude).toFixed(6);
+        const acc = Math.round(pos.coords.accuracy || 0);
+        $("st-school-lat").value = lat;
+        $("st-school-lng").value = lng;
+        $("gps-status-text").style.color = "var(--c-in)";
+        $("gps-status-text").innerText = `✅ Location set: ${lat}, ${lng} (±${acc}m) — Save All Settings दबाना न भूलें।`;
+      },
+      err => {
+        $("gps-status-text").style.color = "var(--c-absent)";
+        $("gps-status-text").innerText = "❌ Location error: " + (err.message || err);
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+    );
   }
 
   (function buildContactInputs() {
@@ -827,12 +894,12 @@
     universalDevicesData = list || [];
     $("universal-devices-body").innerHTML = universalDevicesData.map((d, idx) =>
       `<tr>
-        <td>${esc(d.label)}</td>
-        <td style="font-size:12px;">${esc(d.deviceToken)}</td>
+        <td class="col-name">${esc(d.label)}</td>
+        <td class="col-time" style="font-size:12px;">${esc(d.deviceToken)}</td>
         <td><input type="checkbox" class="chk-cell uni-gps-chk" data-idx="${idx}" ${d.requireGps ? "checked" : ""}></td>
         <td><button type="button" class="sm red" onclick="deleteUniversalDeviceFromPortal('${esc(d.deviceToken)}')">🗑️</button></td>
       </tr>`
-    ).join("") || '<tr><td colspan="4">No Universal devices bound yet</td></tr>';
+    ).join("") || '<tr><td colspan="4" class="col-name">No Universal devices bound yet</td></tr>';
   }
   function saveUniversalDevicesRules() {
     const updated = universalDevicesData.map((d, idx) => {
@@ -950,10 +1017,10 @@
         $("teachers-body").innerHTML = teachersData.map((t, idx) =>
           `<tr>
             <td><input type="checkbox" class="chk-cell teacher-chk" value="${esc(t.deviceId)}"></td>
-            <td>${esc(t.name)}</td>
-            <td><b>${esc(t.deviceId)}</b></td>
-            <td>${esc(t.phone)}</td>
-            <td>${esc(t.group)}</td>
+            <td class="col-name">${esc(t.name)}</td>
+            <td class="col-id">${esc(t.deviceId)}</td>
+            <td class="col-time">${esc(t.phone)}</td>
+            <td class="col-out">${esc(t.group)}</td>
             <td>
               <button type="button" class="sm sky" onclick="copyTeacherCalendarLink('${esc(t.deviceId)}')">📋 Copy</button>
               <button type="button" class="sm green" onclick="openTeacherCalendarLink('${esc(t.deviceId)}')">↗ Open</button>
@@ -967,16 +1034,16 @@
 
         $("groups-body").innerHTML = groupsData.map((g, idx) =>
           `<tr>
-            <td><b>${esc(g.name)}</b></td>
-            <td>${esc(g.startTime)}</td>
-            <td>${esc(g.lateTolerance)}</td>
-            <td>${esc(g.outTimeLimit)}</td>
+            <td class="col-name">${esc(g.name)}</td>
+            <td class="col-in">${esc(g.startTime)}</td>
+            <td class="col-late">${esc(g.lateTolerance)}</td>
+            <td class="col-out">${esc(g.outTimeLimit)}</td>
             <td>
               <button type="button" class="sm orange" onclick="editGroupRow(${idx})">✏️</button>
               <button type="button" class="sm red" onclick="deleteGroupFromPortal('${esc(g.name)}')">🗑️</button>
             </td>
           </tr>`
-        ).join("") || '<tr><td colspan="5">No groups created yet</td></tr>';
+        ).join("") || '<tr><td colspan="5" class="col-name">No groups created yet</td></tr>';
 
         if (data.settings) populateSettingsForm(data.settings);
         renderLogs();
@@ -995,40 +1062,58 @@
       if (toD && r.isoDate && r.isoDate > toD) return;
       if (fStatus !== "All" && fStatus !== "Absent" && fStatus !== "NoFinalOut" && String(r.status || "").indexOf(fStatus) < 0) return;
       if (q && (r.name + " " + r.id + " " + r.status).toLowerCase().indexOf(q) < 0) return;
-      h += `<tr><td>${esc(r.date)}</td><td>${esc(r.time)}</td><td><b>${esc(r.id)}</b></td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.type)}</td><td><b>${esc(r.status)}</b></td><td>${esc(r.mode)}</td><td>${esc(r.remarks || "-")}</td></tr>`;
+      const stLow = String(r.status || "").toLowerCase();
+      const isOut = String(r.type || "").toLowerCase().indexOf("out") >= 0 || stLow.indexOf("exit") >= 0 || stLow.indexOf("pre-out") >= 0;
+      const isLate = stLow.indexOf("late") >= 0;
+      const rowCls = isLate ? "row-late" : (isOut ? "row-out" : "row-in");
+      const stCls = isLate ? "col-late" : (isOut ? "col-out" : "col-in");
+      h += `<tr class="${rowCls}">
+        <td class="col-date">${esc(r.date)}</td>
+        <td class="col-time">${esc(r.time)}</td>
+        <td class="col-id">${esc(r.id)}</td>
+        <td class="col-name">${esc(r.name)}</td>
+        <td class="col-out">${esc(r.phone)}</td>
+        <td class="col-late">${esc(r.type)}</td>
+        <td class="${stCls}">${esc(r.status)}</td>
+        <td class="col-name">${esc(r.mode)}</td>
+        <td class="col-preout">${esc(r.remarks || "-")}</td>
+      </tr>`;
     });
-    $("log-table-body").innerHTML = h || '<tr><td colspan="9">No records found</td></tr>';
+    $("log-table-body").innerHTML = h || '<tr><td colspan="9" class="col-name">No records found</td></tr>';
   }
 
   function loadSalarySummary() {
     const fromD = $("sal-from-date").value;
     const toD = $("sal-to-date").value;
     const tid = $("sal-teacher-select").value || "All";
-    $("salary-table-body").innerHTML = '<tr><td colspan="9">Loading daily summary...</td></tr>';
+    $("salary-table-body").innerHTML = '<tr><td colspan="9" class="col-name">Loading daily summary...</td></tr>';
     fetch(EXEC_URL + "?action=getSalarySummary&fromDate=" + encodeURIComponent(fromD) + "&toDate=" + encodeURIComponent(toD) + "&teacherName=" + encodeURIComponent(tid) + "&_t=" + Date.now(), { mode: "cors" })
       .then(r => r.json())
       .then(res => {
         const rows = (res && res.rows) || [];
         if (rows.length === 0) {
-          $("salary-table-body").innerHTML = '<tr><td colspan="9">No daily summary records found</td></tr>';
+          $("salary-table-body").innerHTML = '<tr><td colspan="9" class="col-name">No daily summary records found</td></tr>';
           return;
         }
-        $("salary-table-body").innerHTML = rows.map(r =>
-          `<tr>
-            <td>${esc(r.date)}</td>
-            <td><b>${esc(r.id)}</b></td>
-            <td>${esc(r.name)}</td>
-            <td>${esc(r.firstIn || "-")}</td>
-            <td><b>${esc(r.inStatus || "-")}</b></td>
-            <td>${esc(r.lateMins || "-")}</td>
-            <td>${esc(r.lastOut || "-")}</td>
-            <td><b>${esc(r.outStatus || "-")}</b></td>
-            <td>${esc(r.preOutMins || "-")}</td>
-          </tr>`
-        ).join("");
+        $("salary-table-body").innerHTML = rows.map(r => {
+          const isLate = r.lateMins && r.lateMins !== "-";
+          const hasOut = r.lastOut && r.lastOut !== "-";
+          const rowCls = isLate ? "row-late" : (hasOut ? "row-out" : "row-in");
+          return `<tr class="${rowCls}">
+            <td class="col-date">${esc(r.date)}</td>
+            <td class="col-id">${esc(r.id)}</td>
+            <td class="col-name">${esc(r.name)}</td>
+            <td class="col-in">${esc(r.firstIn || "-")}</td>
+            <td class="col-in">${esc(r.inStatus || "-")}</td>
+            <td class="col-late">${esc(r.lateMins || "-")}</td>
+            <td class="col-out">${esc(r.lastOut || "-")}</td>
+            <td class="col-out">${esc(r.outStatus || "-")}</td>
+            <td class="col-preout">${esc(r.preOutMins || "-")}</td>
+          </tr>`;
+        }).join("");
       })
       .catch(err => {
-        $("salary-table-body").innerHTML = `<tr><td colspan="9">Error: ${esc(err)}</td></tr>`;
+        $("salary-table-body").innerHTML = `<tr><td colspan="9" class="col-absent">Error: ${esc(err)}</td></tr>`;
       });
   }
 
@@ -1092,7 +1177,7 @@
         bg = "#fee2e2";
         badges.push('<span class="badge bg-absent">ABSENT</span>');
       } else {
-        badges.push('<span style="color:#64748b;font-weight:900;">—</span>');
+        badges.push('<span style="color:var(--c-name);font-weight:900;">—</span>');
       }
 
       let isMatch = (activeTeacherKpiFilter === "ALL");
