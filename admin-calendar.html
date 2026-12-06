@@ -88,9 +88,40 @@
       margin-bottom: 12px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
+    .view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .view-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .view-btn.active { background: linear-gradient(135deg, #312e81, #4f46e5); color: #ffffff; border-color: transparent; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-head h3 { margin: 0; font-size: 18px; font-weight: 900; color: var(--primary-dark); }
+    .pdf-btn {
+      width: auto;
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+    }
+
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       align-items: end;
       background: var(--soft);
@@ -101,10 +132,10 @@
     label { display: block; font-size: 15px; font-weight: 900; color: var(--muted); margin-bottom: 6px; }
     select, input, button {
       width: 100%;
-      min-height: 54px;
+      min-height: 52px;
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 18px;
+      padding: 10px 14px;
+      font-size: 17px;
       font-weight: 800;
     }
     select, input { background: #ffffff; color: var(--text); border: 2px solid #94a3b8; }
@@ -153,29 +184,30 @@
     .kpi-val { font-size: 32px; font-weight: 900; margin-top: 4px; }
     .kpi-hint { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 2px; }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
     .dow {
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       color: #ffffff;
       background: linear-gradient(135deg, #312e81, #4f46e5);
-      padding: 10px 0;
-      border-radius: 10px;
+      padding: 9px 0;
+      border-radius: 9px;
     }
     .day {
-      min-height: 118px;
+      min-width: 0;
+      min-height: 96px;
       background: var(--soft);
       border: 1.5px solid #94a3b8;
-      border-radius: 12px;
-      padding: 6px 4px;
+      border-radius: 10px;
+      padding: 5px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
       cursor: pointer;
+      overflow: hidden;
     }
-    @media (min-width: 768px) { .day { min-height: 134px; padding: 8px 6px; } }
     .day.empty { background: transparent; border-color: transparent; cursor: default; }
     .day.day-in { background: var(--in-bg); border-color: #4ade80; }
     .day.day-late { background: var(--late-bg); border-color: #f59e0b; }
@@ -183,17 +215,17 @@
     .day.day-absent { background: var(--absent-bg); border-color: #f87171; }
     .day.dimmed { opacity: 0.22; }
     .day.highlighted { box-shadow: 0 0 0 2.5px var(--primary-dark); }
-    .day-num { font-weight: 900; font-size: 18px; }
+    .day-num { font-weight: 900; font-size: 16px; }
     .pill {
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 4px 5px;
+      padding: 3px 4px;
       border-radius: 6px;
       width: 100%;
       text-align: center;
       line-height: 1.25;
-      word-break: break-word;
+      word-break: keep-all;
     }
     .p-in { background: var(--in); }
     .p-late { background: var(--late); }
@@ -201,6 +233,11 @@
     .p-preout { background: var(--preout); }
     .p-absent { background: var(--absent); }
     .muted-dash { color: #64748b; font-weight: 900; font-size: 14px; }
+
+    .table-wrap { overflow-x: auto; max-height: 520px; border-radius: 12px; border: 1.5px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 15px; }
+    th, td { border-bottom: 1px solid #cbd5e1; padding: 11px 9px; text-align: center; white-space: nowrap; }
+    th { background: #eef2ff; color: var(--primary-dark); font-weight: 900; }
 
     #lock-screen { width: 100%; min-height: 100vh; min-height: 100dvh; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 55%, #e0f2fe 100%); }
     .lock-hero {
@@ -215,6 +252,14 @@
     .lock-hero p { margin: 0; color: #e0e7ff; font-size: 15px; font-weight: 700; }
     #lock-screen button { margin-top: 14px; min-height: 58px; font-size: 20px; background: linear-gradient(135deg, #15803d 0%, #0284c7 100%); }
     #lock-msg { color: var(--absent); font-size: 15px; font-weight: 900; margin-top: 12px; text-align: center; }
+
+    @media print {
+      .top-bar, .view-switch, .controls, .no-print, .kpi-hint { display: none !important; }
+      body, .wrap, .card { background: #ffffff !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; }
+      .table-wrap { max-height: none !important; overflow: visible !important; border: none !important; }
+      table { font-size: 12px !important; }
+      th, td { padding: 6px !important; white-space: normal !important; }
+    }
   </style>
 </head>
 <body>
@@ -245,102 +290,152 @@
     </div>
 
     <div class="wrap">
-      <div class="card">
-        <div class="controls">
-          <div>
-            <label for="teacher-select">Select Teacher</label>
-            <select id="teacher-select" onchange="loadCalendar()"></select>
+      <div class="view-switch">
+        <button type="button" class="view-btn active" id="vbtn-cal" onclick="switchView('cal')">📅 Calendar View</button>
+        <button type="button" class="view-btn" id="vbtn-list" onclick="switchView('list')">📋 Daily In-Out List</button>
+      </div>
+
+      <!-- CALENDAR VIEW -->
+      <div id="view-cal">
+        <div class="card">
+          <div class="card-head">
+            <h3>📅 Monthly Calendar View</h3>
+            <button type="button" class="pdf-btn" onclick="exportAdminPdf('BPS_Admin_Calendar')">📄 Export PDF</button>
           </div>
-          <div>
-            <label for="month-input">Select Month</label>
-            <input type="month" id="month-input" onchange="loadCalendar()">
+          <div class="controls">
+            <div>
+              <label for="teacher-select">Select Teacher</label>
+              <select id="teacher-select" onchange="loadCalendar()"></select>
+            </div>
+            <div>
+              <label for="month-input">Select Month</label>
+              <input type="month" id="month-input" onchange="loadCalendar()">
+            </div>
+            <div>
+              <button type="button" onclick="loadCalendar()">View Calendar</button>
+            </div>
           </div>
-          <div>
-            <button type="button" onclick="loadCalendar()">View Calendar</button>
+          <div id="info-bar" class="info-bar">
+            <span id="info-text">Loading teachers...</span>
+            <button type="button" class="reset-kpi-btn no-print" onclick="setKpiFilter('ALL')">Show All Days</button>
           </div>
         </div>
-        <div id="info-bar" class="info-bar">
-          <span id="info-text">Loading teachers...</span>
-          <button type="button" class="reset-kpi-btn" onclick="setKpiFilter('ALL')">Show All Days</button>
+
+        <div class="kpi-grid">
+          <div class="kpi-card k-present" id="kpi-card-present" onclick="setKpiFilter('present')">
+            <div class="kpi-label">Present</div>
+            <div id="kpi-present" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+          <div class="kpi-card k-absent" id="kpi-card-absent" onclick="setKpiFilter('absent')">
+            <div class="kpi-label">Absent</div>
+            <div id="kpi-absent" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+          <div class="kpi-card k-late" id="kpi-card-late" onclick="setKpiFilter('late')">
+            <div class="kpi-label">Late In</div>
+            <div id="kpi-late" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+          <div class="kpi-card k-preout" id="kpi-card-preout" onclick="setKpiFilter('preout')">
+            <div class="kpi-label">Pre-Out</div>
+            <div id="kpi-preout" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cal-grid" style="margin-bottom:6px;">
+            <div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+          </div>
+          <div id="calendar-days" class="cal-grid"></div>
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card k-present" id="kpi-card-present" onclick="setKpiFilter('present')">
-          <div class="kpi-label">Present</div>
-          <div id="kpi-present" class="kpi-val">0</div>
-          <div class="kpi-hint">Tap to filter</div>
+      <!-- DAILY IN-OUT LIST VIEW -->
+      <div id="view-list" style="display:none;">
+        <div class="card">
+          <div class="card-head">
+            <h3>📋 Daily In-Out List View</h3>
+            <button type="button" class="pdf-btn" onclick="exportAdminPdf('BPS_Admin_Daily_InOut_List')">📄 Export PDF</button>
+          </div>
+          <div class="controls">
+            <div>
+              <label for="list-teacher-select">Select Teacher</label>
+              <select id="list-teacher-select" onchange="loadDailyList()"><option value="All">All Teachers</option></select>
+            </div>
+            <div>
+              <label for="list-from-date">From Date</label>
+              <input type="date" id="list-from-date" onchange="loadDailyList()">
+            </div>
+            <div>
+              <label for="list-to-date">To Date</label>
+              <input type="date" id="list-to-date" onchange="loadDailyList()">
+            </div>
+            <div>
+              <button type="button" onclick="loadDailyList()">🔍 Get List</button>
+            </div>
+          </div>
         </div>
-        <div class="kpi-card k-absent" id="kpi-card-absent" onclick="setKpiFilter('absent')">
-          <div class="kpi-label">Absent</div>
-          <div id="kpi-absent" class="kpi-val">0</div>
-          <div class="kpi-hint">Tap to filter</div>
-        </div>
-        <div class="kpi-card k-late" id="kpi-card-late" onclick="setKpiFilter('late')">
-          <div class="kpi-label">Late In</div>
-          <div id="kpi-late" class="kpi-val">0</div>
-          <div class="kpi-hint">Tap to filter</div>
-        </div>
-        <div class="kpi-card k-preout" id="kpi-card-preout" onclick="setKpiFilter('preout')">
-          <div class="kpi-label">Pre-Out</div>
-          <div id="kpi-preout" class="kpi-val">0</div>
-          <div class="kpi-hint">Tap to filter</div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="cal-grid" style="margin-bottom:6px;">
-          <div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+        <div class="card">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Date</th><th>ID</th><th>Name</th><th>First In</th><th>In Status</th><th>Late</th><th>Last Out</th><th>Out Status</th><th>Pre-Out</th></tr></thead>
+            <tbody id="daily-list-body"><tr><td colspan="9">Loading...</td></tr></tbody>
+          </table></div>
         </div>
-        <div id="calendar-days" class="cal-grid"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const EXEC_URL = "https://script.google.com/macros/s/AKfycby7r-bGR5_mBRebrWWU9TooMEN0bnyrG_XL985szCHd0gQ7IVdi7kOIGL61bghVebTMjg/exec";
+    const EXEC_URL = "https://script.google.com/macros/s/AKfycbwn7aamcT4C7L56FFCBlbHIKxZXVIpmFVX-wdEibmOQaMcFBCJHP4TWylDAtqirItxb/exec";
     const ADMIN_PASS = "123";
     const SESSION_KEY = "bps_admin_cal_auth_v1";
     const SESSION_MARK = "BPS_ADMIN_CAL_AUTH_OK_123";
     const HASH_FLAG = "bps_cal_ok=123";
     const now = new Date();
     let currentFontScale = 1.15;
-    let lastMonthVal = "";
-    let lastAttMap = {};
-    let activeKpiFilter = "ALL";
+    let lastMonthVal = "", lastAttMap = {}, activeKpiFilter = "ALL";
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
     }
 
+    const todayIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const firstIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-01";
     document.getElementById("month-input").value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    document.getElementById("list-from-date").value = firstIso;
+    document.getElementById("list-to-date").value = todayIso;
 
     function adjustFontSize(delta) {
       currentFontScale = Math.min(1.42, Math.max(0.95, Number((currentFontScale + delta).toFixed(2))));
       document.documentElement.style.setProperty("--font-scale", String(currentFontScale));
     }
-    function getTodayIsoStr() {
-      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    function exportAdminPdf(titleText) {
+      const prevTitle = document.title;
+      if (titleText) document.title = titleText;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 600);
+    }
+    function switchView(v) {
+      document.getElementById("view-cal").style.display = (v === "cal") ? "block" : "none";
+      document.getElementById("view-list").style.display = (v === "list") ? "block" : "none";
+      document.getElementById("vbtn-cal").classList.toggle("active", v === "cal");
+      document.getElementById("vbtn-list").classList.toggle("active", v === "list");
+      if (v === "list") loadDailyList();
     }
     function saveAdminSession_() {
       try { window.name = SESSION_MARK; } catch (e) {}
       try { localStorage.setItem(SESSION_KEY, "1"); } catch (e) {}
       try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (e) {}
-      try {
-        if (String(window.location.hash || "").indexOf(HASH_FLAG) < 0) {
-          window.location.hash = "#" + HASH_FLAG;
-        }
-      } catch (e) {}
+      try { if (String(window.location.hash || "").indexOf(HASH_FLAG) < 0) window.location.hash = "#" + HASH_FLAG; } catch (e) {}
     }
     function clearAdminSession_() {
       try { if (window.name === SESSION_MARK) window.name = ""; } catch (e) {}
       try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
       try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
-      try {
-        if (String(window.location.hash || "").indexOf(HASH_FLAG) >= 0) {
-          window.location.hash = "";
-        }
-      } catch (e) {}
+      try { if (String(window.location.hash || "").indexOf(HASH_FLAG) >= 0) window.location.hash = ""; } catch (e) {}
     }
     function hasSavedAdminSession_() {
       try { if (String(window.location.hash || "").indexOf(HASH_FLAG) >= 0) return true; } catch (e) {}
@@ -369,9 +464,7 @@
       document.getElementById("lock-screen").style.display = "block";
     }
     (function autoRestoreSession_() {
-      if (hasSavedAdminSession_()) {
-        showUnlockedView_();
-      }
+      if (hasSavedAdminSession_()) showUnlockedView_();
     })();
 
     function initAdminCalendar() {
@@ -380,20 +473,56 @@
         .then(r => r.json())
         .then(data => {
           const sel = document.getElementById("teacher-select");
+          const listSel = document.getElementById("list-teacher-select");
           const teachers = (data && data.teachers) || [];
           sel.innerHTML = "";
+          listSel.innerHTML = '<option value="All">All Teachers</option>';
           teachers.forEach(t => {
-            const opt = document.createElement("option");
-            opt.value = t.deviceId;
-            opt.textContent = `${t.name} (ID: ${t.deviceId})`;
-            sel.appendChild(opt);
+            const opt1 = document.createElement("option");
+            opt1.value = t.deviceId;
+            opt1.textContent = `${t.name} (ID: ${t.deviceId})`;
+            sel.appendChild(opt1);
+
+            const opt2 = document.createElement("option");
+            opt2.value = t.deviceId;
+            opt2.textContent = `${t.name} (ID: ${t.deviceId})`;
+            listSel.appendChild(opt2);
           });
           if (teachers.length > 0) loadCalendar();
           else document.getElementById("info-text").textContent = "Teachers_Master में कोई शिक्षक नहीं मिला।";
         })
-        .catch(err => {
-          document.getElementById("info-text").textContent = "Error loading teachers: " + err;
-        });
+        .catch(err => { document.getElementById("info-text").textContent = "Error loading teachers: " + err; });
+    }
+
+    function loadDailyList() {
+      const tid = document.getElementById("list-teacher-select").value || "All";
+      const fromD = document.getElementById("list-from-date").value;
+      const toD = document.getElementById("list-to-date").value;
+      const tbody = document.getElementById("daily-list-body");
+      tbody.innerHTML = '<tr><td colspan="9">Loading daily list...</td></tr>';
+      fetch(EXEC_URL + "?action=getSalarySummary&fromDate=" + encodeURIComponent(fromD) + "&toDate=" + encodeURIComponent(toD) + "&teacherName=" + encodeURIComponent(tid) + "&_t=" + Date.now(), { mode: "cors" })
+        .then(r => r.json())
+        .then(res => {
+          const rows = (res && res.rows) || [];
+          if (rows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9">No records found for selected dates</td></tr>';
+            return;
+          }
+          tbody.innerHTML = rows.map(r =>
+            `<tr>
+              <td>${esc(r.date)}</td>
+              <td><b>${esc(r.id)}</b></td>
+              <td>${esc(r.name)}</td>
+              <td>${esc(r.firstIn || "-")}</td>
+              <td><b>${esc(r.inStatus || "-")}</b></td>
+              <td>${esc(r.lateMins || "-")}</td>
+              <td>${esc(r.lastOut || "-")}</td>
+              <td><b>${esc(r.outStatus || "-")}</b></td>
+              <td>${esc(r.preOutMins || "-")}</td>
+            </tr>`
+          ).join("");
+        })
+        .catch(err => { tbody.innerHTML = `<tr><td colspan="9">Error: ${esc(err)}</td></tr>`; });
     }
 
     function setKpiFilter(key) {
@@ -406,8 +535,7 @@
     }
 
     function loadCalendar() {
-      const sel = document.getElementById("teacher-select");
-      const tid = sel.value;
+      const tid = document.getElementById("teacher-select").value;
       const mVal = document.getElementById("month-input").value;
       if (!tid || !mVal) return;
       activeKpiFilter = "ALL";
@@ -429,9 +557,7 @@
           document.getElementById("info-text").textContent = `Teacher: ${res.teacher.name} (ID: ${res.teacher.id}) • Month: ${mVal}`;
           renderGrid(mVal, lastAttMap);
         })
-        .catch(err => {
-          document.getElementById("info-text").textContent = "Error: " + err;
-        });
+        .catch(err => { document.getElementById("info-text").textContent = "Error: " + err; });
     }
 
     function renderGrid(mVal, attMap) {
@@ -439,11 +565,10 @@
       const year = parseInt(yStr, 10), monthIdx = parseInt(mStr, 10) - 1;
       const firstDay = new Date(year, monthIdx, 1).getDay();
       const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-      const todayIso = getTodayIsoStr();
       let presentCount = 0, absentCount = 0, lateCount = 0, preOutCount = 0, html = "";
       for (let i = 0; i < firstDay; i++) html += '<div class="day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
-        const rec = attMap[d];
+        const rec = attMap[d] || attMap[String(d)];
         const isoDate = year + "-" + String(monthIdx + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
         let dayClass = "", body = '<span class="muted-dash">—</span>', dayCat = "none";
 
@@ -475,7 +600,7 @@
         let isMatch = (activeKpiFilter === "ALL");
         if (activeKpiFilter === "present" && rec) isMatch = true;
         if (activeKpiFilter === "late" && rec && String(rec.inStatus || "").toLowerCase().indexOf("late") >= 0) isMatch = true;
-        if (activeKpiFilter === "preout" && rec && String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0) isMatch = true;
+        if (activeTeacherKpiFilter === "preout" && rec && String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0) isMatch = true;
         if (activeKpiFilter === "absent" && dayCat === "absent") isMatch = true;
 
         const stateCls = (activeKpiFilter !== "ALL") ? (isMatch ? " highlighted" : " dimmed") : "";
