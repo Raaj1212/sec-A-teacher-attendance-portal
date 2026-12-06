@@ -14,20 +14,22 @@
       --bg: #f8fafc;
       --card: #ffffff;
       --soft: #f1f5f9;
-      --text: #0f172a;
+      --text: #1e1b4b;
       --muted: #334155;
       --border: #cbd5e1;
       --primary: #4f46e5;
       --primary-dark: #312e81;
-      --in: #15803d;
+      --c-date: #1d4ed8;
+      --c-name: #6d28d9;
+      --c-in: #15803d;
+      --c-out: #0369a1;
+      --c-late: #b45309;
+      --c-preout: #c2410c;
+      --c-absent: #b91c1c;
       --in-bg: #dcfce7;
-      --late: #b45309;
       --late-bg: #fef3c7;
-      --exit: #0369a1;
       --exit-bg: #e0f2fe;
-      --preout: #c2410c;
       --preout-bg: #ffedd5;
-      --absent: #b91c1c;
       --absent-bg: #fee2e2;
       --font-scale: 1.32;
     }
@@ -40,6 +42,7 @@
       padding: 0;
       font-family: "Segoe UI", system-ui, Arial, sans-serif;
       font-size: calc(17px * var(--font-scale));
+      font-weight: 800;
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
@@ -56,7 +59,7 @@
       flex-wrap: wrap;
       box-shadow: 0 6px 18px rgba(49, 46, 129, 0.22);
     }
-    .top-bar h2 { margin: 0; font-size: 22px; font-weight: 900; }
+    .top-bar h2 { margin: 0; font-size: 22px; font-weight: 900; color: #ffffff; }
     .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .font-btn {
       min-height: 44px;
@@ -99,7 +102,7 @@
       font-weight: 900;
       border: 2px solid var(--border);
       background: #ffffff;
-      color: var(--text);
+      color: var(--primary-dark);
       cursor: pointer;
     }
     .view-btn.active { background: linear-gradient(135deg, #312e81, #4f46e5); color: #ffffff; border-color: transparent; }
@@ -112,12 +115,13 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .card-head h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--primary-dark); }
+    .card-head h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--c-name); }
     .pdf-btn {
       width: auto;
       min-height: 46px;
       padding: 8px 16px;
       font-size: 15px;
+      font-weight: 900;
       border-radius: 10px;
       background: linear-gradient(135deg, #0369a1, #0284c7);
     }
@@ -133,14 +137,14 @@
       border: 2px solid #cbd5e1;
     }
     @media (min-width: 720px) { .controls { grid-template-columns: repeat(2, 1fr); } }
-    label { display: block; font-size: 15px; font-weight: 900; color: var(--muted); margin-bottom: 4px; }
+    label { display: block; font-size: 15px; font-weight: 900; color: var(--c-date); margin-bottom: 4px; }
     select, input, button {
       width: 100%;
       min-height: 56px;
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
     }
     select, input { background: #ffffff; color: var(--text); border: 2px solid #94a3b8; }
     select:focus, input:focus { border-color: var(--primary); outline: none; }
@@ -149,7 +153,7 @@
       margin-top: 10px;
       font-size: 16px;
       font-weight: 900;
-      color: var(--primary-dark);
+      color: var(--c-name);
       background: #eef2ff;
       border: 1.5px solid #a5b4fc;
       padding: 12px 14px;
@@ -165,8 +169,9 @@
       min-height: 42px;
       padding: 6px 14px;
       font-size: 14px;
+      font-weight: 900;
       border-radius: 9px;
-      background: #334155;
+      background: #4338ca;
     }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -180,13 +185,18 @@
       user-select: none;
     }
     .kpi-card.k-present, .kpi-card.k-in { background: var(--in-bg); border-color: #4ade80; }
+    .kpi-card.k-present .kpi-label, .kpi-card.k-present .kpi-val,
+    .kpi-card.k-in .kpi-label, .kpi-card.k-in .kpi-val { color: var(--c-in); }
     .kpi-card.k-absent { background: var(--absent-bg); border-color: #f87171; }
+    .kpi-card.k-absent .kpi-label, .kpi-card.k-absent .kpi-val { color: var(--c-absent); }
     .kpi-card.k-late { background: var(--late-bg); border-color: #fbbf24; }
+    .kpi-card.k-late .kpi-label, .kpi-card.k-late .kpi-val { color: var(--c-late); }
     .kpi-card.k-preout, .kpi-card.k-out { background: var(--preout-bg); border-color: #fb923c; }
+    .kpi-card.k-preout .kpi-label, .kpi-card.k-preout .kpi-val { color: var(--c-out); }
     .kpi-card.active-kpi { border: 3px solid var(--primary-dark); box-shadow: 0 8px 20px rgba(49, 46, 129, 0.25); }
     .kpi-label { font-size: 14px; font-weight: 900; text-transform: uppercase; }
     .kpi-val { font-size: 34px; font-weight: 900; margin-top: 4px; }
-    .kpi-hint { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 2px; }
+    .kpi-hint { font-size: 12px; font-weight: 800; color: var(--c-name); margin-top: 2px; }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
     .dow {
@@ -219,10 +229,10 @@
     .day.day-absent { background: var(--absent-bg); border-color: #f87171; }
     .day.dimmed { opacity: 0.22; }
     .day.highlighted { box-shadow: 0 0 0 2.5px var(--primary-dark); }
-    .day-num { font-weight: 900; font-size: 17px; }
+    .day-num { font-weight: 900; font-size: 18px; color: var(--c-date); }
     .pill {
       color: #ffffff;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 900;
       padding: 3px 4px;
       border-radius: 6px;
@@ -231,17 +241,26 @@
       line-height: 1.25;
       word-break: keep-all;
     }
-    .p-in { background: var(--in); }
-    .p-late { background: var(--late); }
-    .p-exit { background: var(--exit); }
-    .p-preout { background: var(--preout); }
-    .p-absent { background: var(--absent); }
-    .muted-dash { color: #64748b; font-weight: 900; font-size: 14px; }
+    .p-in { background: var(--c-in); }
+    .p-late { background: var(--c-late); }
+    .p-exit { background: var(--c-out); }
+    .p-preout { background: var(--c-preout); }
+    .p-absent { background: var(--c-absent); }
+    .muted-dash { color: #6d28d9; font-weight: 900; font-size: 15px; }
 
+    /* Colorful & Bold Report Table Styling */
     .table-wrap { overflow-x: auto; max-height: 540px; border-radius: 12px; border: 2px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 16px; }
-    th, td { border-bottom: 1px solid #cbd5e1; padding: 12px 10px; text-align: center; white-space: nowrap; }
-    th { background: #eef2ff; color: var(--primary-dark); font-weight: 900; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 16px; font-weight: 800; }
+    th, td { border-bottom: 1.5px solid #cbd5e1; padding: 12px 10px; text-align: center; white-space: nowrap; font-weight: 800; }
+    th { background: #eef2ff; color: var(--c-name); font-weight: 900; }
+    .col-date { color: var(--c-date); font-weight: 900; }
+    .col-id { color: var(--primary-dark); font-weight: 900; }
+    .col-name { color: var(--c-name); font-weight: 900; }
+    .col-in { color: var(--c-in); font-weight: 900; }
+    .col-out { color: var(--c-out); font-weight: 900; }
+    .col-late { color: var(--c-late); font-weight: 900; }
+    .col-preout { color: var(--c-preout); font-weight: 900; }
+    .col-absent { color: var(--c-absent); font-weight: 900; }
     .row-absent { background: #fef2f2; }
     .row-late { background: #fffbeb; }
     .row-in { background: #f0fdf4; }
@@ -255,17 +274,17 @@
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
     }
-    .lock-hero h3 { margin: 0 0 6px; font-size: 28px; font-weight: 900; }
-    .lock-hero p { margin: 0; color: #e0e7ff; font-size: 16px; font-weight: 700; }
+    .lock-hero h3 { margin: 0 0 6px; font-size: 28px; font-weight: 900; color: #ffffff; }
+    .lock-hero p { margin: 0; color: #e0e7ff; font-size: 16px; font-weight: 800; }
     #lock-screen button { margin-top: 14px; min-height: 60px; font-size: 21px; background: linear-gradient(135deg, #15803d 0%, #0284c7 100%); }
-    #lock-msg { color: var(--absent); font-size: 16px; font-weight: 900; margin-top: 12px; text-align: center; }
+    #lock-msg { color: var(--c-absent); font-size: 16px; font-weight: 900; margin-top: 12px; text-align: center; }
 
     @media print {
       .top-bar, .view-switch, .controls, .no-print, .kpi-hint { display: none !important; }
       body, .wrap, .card { background: #ffffff !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; }
       .table-wrap { max-height: none !important; overflow: visible !important; border: none !important; }
-      table { font-size: 12px !important; }
-      th, td { padding: 6px !important; white-space: normal !important; }
+      table { font-size: 13px !important; font-weight: 800 !important; }
+      th, td { padding: 7px !important; white-space: normal !important; font-weight: 800 !important; }
     }
   </style>
 </head>
@@ -300,6 +319,7 @@
       <div class="view-switch">
         <button type="button" class="view-btn active" id="vbtn-cal" onclick="switchView('cal')">📅 Calendar View</button>
         <button type="button" class="view-btn" id="vbtn-list" onclick="switchView('list')">📋 Daily Report</button>
+        <button type="button" class="view-btn" id="vbtn-monthlist" onclick="switchView('monthlist')">📆 Month-Wise List</button>
       </div>
 
       <!-- TAB 1: CALENDAR VIEW -->
@@ -422,7 +442,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: MONTH-WISE ATTENDANCE RECORD LIST (SINGLE TEACHER OR ALL TEACHERS DATE RANGE) -->
+      <!-- TAB 3: MONTH-WISE ATTENDANCE RECORD LIST WITH KPI CARDS -->
       <div id="view-monthlist" style="display:none;">
         <div class="card">
           <div class="card-head">
@@ -452,6 +472,30 @@
           </div>
           <div id="mw-info-bar" class="info-bar">
             <span id="mw-info-text">Teacher या All Teachers चुनें और तारीख देखें</span>
+            <button type="button" class="reset-kpi-btn no-print" onclick="setMwKpiFilter('ALL')">Show All</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card k-present" id="mwkpi-card-PRESENT" onclick="setMwKpiFilter('PRESENT')">
+            <div class="kpi-label">Present</div>
+            <div id="mwkpi-present" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+          <div class="kpi-card k-absent" id="mwkpi-card-ABSENT" onclick="setMwKpiFilter('ABSENT')">
+            <div class="kpi-label">Absent</div>
+            <div id="mwkpi-absent" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+          <div class="kpi-card k-in" id="mwkpi-card-IN" onclick="setMwKpiFilter('IN')">
+            <div class="kpi-label">In</div>
+            <div id="mwkpi-in" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
+          </div>
+          <div class="kpi-card k-out" id="mwkpi-card-OUT" onclick="setMwKpiFilter('OUT')">
+            <div class="kpi-label">Out</div>
+            <div id="mwkpi-out" class="kpi-val">0</div>
+            <div class="kpi-hint">Tap to filter</div>
           </div>
         </div>
 
@@ -475,6 +519,7 @@
     let currentFontScale = 1.32;
     let lastMonthVal = "", lastAttMap = {}, activeKpiFilter = "ALL";
     let allTeachersList = [], dailyCombinedRows = [], activeDailyFilter = "ALL";
+    let mwRowsAll = [], activeMwFilter = "ALL";
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
@@ -488,19 +533,6 @@
     document.getElementById("mw-month-input").value = curYm;
     document.getElementById("mw-from-date").value = firstIso;
     document.getElementById("mw-to-date").value = todayIso;
-
-    (function injectThirdTabButton() {
-      const sw = document.querySelector(".view-switch");
-      if (sw && !document.getElementById("vbtn-monthlist")) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "view-btn";
-        b.id = "vbtn-monthlist";
-        b.textContent = "📆 Month-Wise List";
-        b.onclick = () => switchView("monthlist");
-        sw.appendChild(b);
-      }
-    })();
 
     function adjustFontSize(delta) {
       currentFontScale = Math.min(1.55, Math.max(0.95, Number((currentFontScale + delta).toFixed(2))));
@@ -518,9 +550,7 @@
       document.getElementById("view-monthlist").style.display = (v === "monthlist") ? "block" : "none";
       document.getElementById("vbtn-cal").classList.toggle("active", v === "cal");
       document.getElementById("vbtn-list").classList.toggle("active", v === "list");
-      if (document.getElementById("vbtn-monthlist")) {
-        document.getElementById("vbtn-monthlist").classList.toggle("active", v === "monthlist");
-      }
+      document.getElementById("vbtn-monthlist").classList.toggle("active", v === "monthlist");
       if (v === "list") loadDailyAllStaff();
       if (v === "monthlist") loadMonthWiseList();
     }
@@ -604,37 +634,158 @@
       loadMonthWiseList();
     }
 
+    function parseDmyToIso(dmyStr) {
+      const p = String(dmyStr || "").trim().split("-");
+      if (p.length === 3 && p[2].length === 4) return `${p[2]}-${p[1].padStart(2, "0")}-${p[0].padStart(2, "0")}`;
+      return String(dmyStr || "");
+    }
+
+    function enumerateDatesInRange(fromIso, toIso) {
+      const out = [];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(fromIso) || !/^\d{4}-\d{2}-\d{2}$/.test(toIso)) return out;
+      let cur = new Date(fromIso + "T00:00:00");
+      const end = new Date(toIso + "T00:00:00");
+      const maxD = new Date(todayIso + "T00:00:00");
+      const capEnd = end > maxD ? maxD : end;
+      while (cur <= capEnd) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, "0");
+        const d = String(cur.getDate()).padStart(2, "0");
+        out.push(`${y}-${m}-${d}`);
+        cur.setDate(cur.getDate() + 1);
+      }
+      return out;
+    }
+
+    function setMwKpiFilter(key) {
+      activeMwFilter = (key !== "ALL" && activeMwFilter === key) ? "ALL" : (key || "ALL");
+      ["PRESENT", "ABSENT", "IN", "OUT"].forEach(k => {
+        const el = document.getElementById("mwkpi-card-" + k);
+        if (el) el.classList.toggle("active-kpi", activeMwFilter === k);
+      });
+      renderMonthWiseTable();
+    }
+
     function loadMonthWiseList() {
       const tid = document.getElementById("mw-teacher-select").value || "All";
-      const fromD = document.getElementById("mw-from-date").value;
-      const toD = document.getElementById("mw-to-date").value;
+      const fromD = document.getElementById("mw-from-date").value || firstIso;
+      const toD = document.getElementById("mw-to-date").value || todayIso;
       const tbody = document.getElementById("mw-list-body");
+      activeMwFilter = "ALL";
+      ["PRESENT", "ABSENT", "IN", "OUT"].forEach(k => {
+        const el = document.getElementById("mwkpi-card-" + k);
+        if (el) el.classList.remove("active-kpi");
+      });
       tbody.innerHTML = '<tr><td colspan="9">Loading month-wise records...</td></tr>';
-      fetch(EXEC_URL + "?action=getSalarySummary&fromDate=" + encodeURIComponent(fromD) + "&toDate=" + encodeURIComponent(toD) + "&teacherName=" + encodeURIComponent(tid) + "&_t=" + Date.now(), { mode: "cors" })
-        .then(r => r.json())
-        .then(res => {
-          const rows = (res && res.rows) || [];
+
+      const ensureTeachers = allTeachersList.length > 0
+        ? Promise.resolve(allTeachersList)
+        : fetch(EXEC_URL + "?action=getDashboard&_t=" + Date.now(), { mode: "cors" })
+            .then(r => r.json())
+            .then(d => { allTeachersList = (d && d.teachers) || []; return allTeachersList; });
+
+      Promise.all([
+        ensureTeachers,
+        fetch(EXEC_URL + "?action=getSalarySummary&fromDate=" + encodeURIComponent(fromD) + "&toDate=" + encodeURIComponent(toD) + "&teacherName=" + encodeURIComponent(tid) + "&_t=" + Date.now(), { mode: "cors" }).then(r => r.json())
+      ])
+        .then(([teachers, sumRes]) => {
+          const sumRows = (sumRes && sumRes.rows) || [];
+          const targetTeachers = (tid === "All")
+            ? teachers
+            : teachers.filter(t => String(t.deviceId) === String(tid));
+
+          const datesArr = enumerateDatesInRange(fromD, toD);
+          const recMap = {};
+          sumRows.forEach(sr => {
+            const iso = parseDmyToIso(sr.date);
+            const k = `${iso}__${String(sr.id).trim()}`;
+            if (!recMap[k]) recMap[k] = sr;
+          });
+
+          let presentCnt = 0, absentCnt = 0, inCnt = 0, outCnt = 0;
+          mwRowsAll = [];
+
+          datesArr.forEach(iso => {
+            targetTeachers.forEach(t => {
+              const idStr = String(t.deviceId || "").trim();
+              const sr = recMap[`${iso}__${idStr}`];
+              const firstIn = sr ? String(sr.firstIn || "").trim() : "";
+              const inStatus = sr ? String(sr.inStatus || "").trim() : "";
+              const lateMins = sr ? String(sr.lateMins || "").trim() : "";
+              const lastOut = sr ? String(sr.lastOut || "").trim() : "";
+              const outStatus = sr ? String(sr.outStatus || "").trim() : "";
+              const preOutMins = sr ? String(sr.preOutMins || "").trim() : "";
+
+              const hasIn = Boolean(firstIn) || Boolean(inStatus);
+              const hasOut = Boolean(lastOut) || (outStatus.toLowerCase().indexOf("exit") >= 0) || (outStatus.toLowerCase().indexOf("pre-out") >= 0);
+              const isPresent = hasIn || hasOut;
+
+              if (isPresent) presentCnt++;
+              else absentCnt++;
+              if (hasIn) inCnt++;
+              if (hasOut) outCnt++;
+
+              mwRowsAll.push({
+                date: sr ? sr.date : isoToDmy(iso),
+                id: idStr,
+                name: t.name,
+                firstIn: firstIn || "-",
+                inStatus: inStatus || (isPresent ? "IN" : "ABSENT"),
+                lateMins: lateMins || "-",
+                lastOut: lastOut || "-",
+                outStatus: outStatus || "-",
+                preOutMins: preOutMins || "-",
+                isPresent: isPresent,
+                hasIn: hasIn,
+                hasOut: hasOut
+              });
+            });
+          });
+
+          document.getElementById("mwkpi-present").textContent = String(presentCnt);
+          document.getElementById("mwkpi-absent").textContent = String(absentCnt);
+          document.getElementById("mwkpi-in").textContent = String(inCnt);
+          document.getElementById("mwkpi-out").textContent = String(outCnt);
+
           const tLabel = (tid === "All") ? "All Teachers" : (document.getElementById("mw-teacher-select").selectedOptions[0]?.text || tid);
-          document.getElementById("mw-info-text").textContent = `${tLabel} • ${fromD || "Start"} to ${toD || "End"} • Records: ${rows.length}`;
-          if (rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="9">No attendance records found for selected selection</td></tr>';
-            return;
-          }
-          tbody.innerHTML = rows.map(r =>
-            `<tr>
-              <td>${esc(r.date)}</td>
-              <td><b>${esc(r.id)}</b></td>
-              <td><b>${esc(r.name)}</b></td>
-              <td>${esc(r.firstIn || "-")}</td>
-              <td><b>${esc(r.inStatus || "-")}</b></td>
-              <td>${esc(r.lateMins || "-")}</td>
-              <td>${esc(r.lastOut || "-")}</td>
-              <td><b>${esc(r.outStatus || "-")}</b></td>
-              <td>${esc(r.preOutMins || "-")}</td>
-            </tr>`
-          ).join("");
+          document.getElementById("mw-info-text").textContent = `${tLabel} • ${fromD} to ${toD} • Present: ${presentCnt} | Absent: ${absentCnt} | In: ${inCnt} | Out: ${outCnt}`;
+          renderMonthWiseTable();
         })
-        .catch(err => { tbody.innerHTML = `<tr><td colspan="9">Error: ${esc(err)}</td></tr>`; });
+        .catch(err => { tbody.innerHTML = `<tr><td colspan="9" class="col-absent">Error: ${esc(err)}</td></tr>`; });
+    }
+
+    function renderMonthWiseTable() {
+      const tbody = document.getElementById("mw-list-body");
+      const filtered = mwRowsAll.filter(r => {
+        if (activeMwFilter === "ALL") return true;
+        if (activeMwFilter === "PRESENT") return r.isPresent;
+        if (activeMwFilter === "ABSENT") return !r.isPresent;
+        if (activeMwFilter === "IN") return r.hasIn;
+        if (activeMwFilter === "OUT") return r.hasOut;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="col-name">No records found for selected filter</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const rowCls = !r.isPresent ? "row-absent" : (r.lateMins && r.lateMins !== "-" ? "row-late" : "row-in");
+        const inCls = r.isPresent ? "col-in" : "col-absent";
+        const outCls = r.hasOut ? "col-out" : "col-preout";
+        return `<tr class="${rowCls}">
+          <td class="col-date">${esc(r.date)}</td>
+          <td class="col-id">${esc(r.id)}</td>
+          <td class="col-name">${esc(r.name)}</td>
+          <td class="${inCls}">${esc(r.firstIn)}</td>
+          <td class="${inCls}">${esc(r.inStatus)}</td>
+          <td class="col-late">${esc(r.lateMins)}</td>
+          <td class="${outCls}">${esc(r.lastOut)}</td>
+          <td class="${outCls}">${esc(r.outStatus)}</td>
+          <td class="col-preout">${esc(r.preOutMins)}</td>
+        </tr>`;
+      }).join("");
     }
 
     function isoToDmy(isoStr) {
@@ -726,7 +877,7 @@
           renderDailyTable();
         })
         .catch(err => {
-          tbody.innerHTML = `<tr><td colspan="10">Error: ${esc(err)}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="10" class="col-absent">Error: ${esc(err)}</td></tr>`;
         });
     }
 
@@ -761,23 +912,25 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10">No teachers match this filter</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="col-name">No teachers match this filter</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map(r => {
         const rowCls = (r.cat === "ABSENT") ? "row-absent" : (r.isLate ? "row-late" : "row-in");
         const pillCls = (r.cat === "ABSENT") ? "p-absent" : (r.hasOut ? "p-exit" : (r.isLate ? "p-late" : "p-in"));
+        const inCls = (r.cat === "ABSENT") ? "col-absent" : "col-in";
+        const outCls = r.hasOut ? "col-out" : "col-preout";
         return `<tr class="${rowCls}">
-          <td>${esc(r.date)}</td>
-          <td><b>${esc(r.id)}</b></td>
-          <td><b>${esc(r.name)}</b></td>
-          <td>${esc(r.firstIn)}</td>
-          <td>${esc(r.inStatus)}</td>
-          <td>${esc(r.lateMins)}</td>
-          <td>${esc(r.lastOut)}</td>
-          <td>${esc(r.outStatus)}</td>
-          <td>${esc(r.preOutMins)}</td>
+          <td class="col-date">${esc(r.date)}</td>
+          <td class="col-id">${esc(r.id)}</td>
+          <td class="col-name">${esc(r.name)}</td>
+          <td class="${inCls}">${esc(r.firstIn)}</td>
+          <td class="${inCls}">${esc(r.inStatus)}</td>
+          <td class="col-late">${esc(r.lateMins)}</td>
+          <td class="${outCls}">${esc(r.lastOut)}</td>
+          <td class="${outCls}">${esc(r.outStatus)}</td>
+          <td class="col-preout">${esc(r.preOutMins)}</td>
           <td><span class="pill ${pillCls}" style="display:inline-block; width:auto; padding:4px 8px;">${esc(r.dailyBadge)}</span></td>
         </tr>`;
       }).join("");
