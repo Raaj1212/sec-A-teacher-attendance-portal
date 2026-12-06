@@ -600,7 +600,7 @@
         let isMatch = (activeKpiFilter === "ALL");
         if (activeKpiFilter === "present" && rec) isMatch = true;
         if (activeKpiFilter === "late" && rec && String(rec.inStatus || "").toLowerCase().indexOf("late") >= 0) isMatch = true;
-        if (activeTeacherKpiFilter === "preout" && rec && String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0) isMatch = true;
+        if (activeKpiFilter === "preout" && rec && String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0) isMatch = true;
         if (activeKpiFilter === "absent" && dayCat === "absent") isMatch = true;
 
         const stateCls = (activeKpiFilter !== "ALL") ? (isMatch ? " highlighted" : " dimmed") : "";
