@@ -522,6 +522,7 @@
     const SESSION_KEY = "bps_admin_cal_auth_v1";
     const SESSION_MARK = "BPS_ADMIN_CAL_AUTH_OK_123";
     const HASH_FLAG = "bps_cal_ok=123";
+    const PUSH_STATE_KEY = "bps_fcm_push_enabled_v1";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBmwn4kfa_5_b-6jwn03b4DeGT_YfwSzYE",
@@ -541,7 +542,59 @@
     let mwRowsAll = [], activeMwFilter = "ALL";
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => syncPushButtonState_())
+          .catch(() => {});
+      });
+    }
+
+    function setPushFlag_(enabled) {
+      try {
+        if (enabled) localStorage.setItem(PUSH_STATE_KEY, "1");
+        else localStorage.removeItem(PUSH_STATE_KEY);
+      } catch (e) {}
+    }
+
+    function hasPushFlag_() {
+      try { return localStorage.getItem(PUSH_STATE_KEY) === "1"; } catch (e) { return false; }
+    }
+
+    async function syncPushButtonState_() {
+      const btn = document.getElementById("push-btn");
+      if (!btn) return;
+      if (btn.textContent && btn.textContent.indexOf("⏳") >= 0) return;
+
+      const granted = (typeof Notification !== "undefined" && Notification.permission === "granted");
+      if (!granted) {
+        setPushFlag_(false);
+        btn.textContent = "🔔 Push Alert";
+        return;
+      }
+
+      if (hasPushFlag_()) {
+        btn.textContent = "🔔 Push ON";
+      }
+
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.pushManager) {
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) {
+              setPushFlag_(true);
+              btn.textContent = "🔔 Push ON";
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (hasPushFlag_()) {
+        btn.textContent = "🔔 Push ON";
+      } else {
+        btn.textContent = "🔔 Push Alert";
+      }
     }
 
     function loadFirebaseMessagingCompat_() {
@@ -570,6 +623,8 @@
         }
         const perm = await Notification.requestPermission();
         if (perm !== "granted") {
+          setPushFlag_(false);
+          if (btn) btn.textContent = "🔔 Push Alert";
           alert("नोटिफिकेशन परमिशन Allow करें ताकि अटेंडेंस अलर्ट मिल सकें।");
           return;
         }
@@ -597,10 +652,11 @@
             label: navigator.userAgent.slice(0, 60)
           })
         });
+        setPushFlag_(true);
         if (btn) btn.textContent = "🔔 Push ON";
         alert("FCM पुश नोटिफिकेशन इनेबल हो गया और टोकन सेव हो गया!");
       } catch (err) {
-        if (btn) btn.textContent = "🔔 Push Alert";
+        await syncPushButtonState_();
         alert("FCM सेटअप त्रुटि: " + err);
       }
     }
@@ -658,6 +714,7 @@
       document.getElementById("lock-msg").textContent = "";
       document.getElementById("lock-screen").style.display = "none";
       document.getElementById("main-app").style.display = "block";
+      syncPushButtonState_();
       initAdminCalendar();
     }
     function unlockAdmin() {
@@ -673,8 +730,11 @@
       document.getElementById("lock-screen").style.display = "block";
     }
     (function autoRestoreSession_() {
+      syncPushButtonState_();
       if (hasSavedAdminSession_()) showUnlockedView_();
     })();
+    window.addEventListener("DOMContentLoaded", () => { syncPushButtonState_(); });
+    window.addEventListener("pageshow", () => { syncPushButtonState_(); });
 
     function initAdminCalendar() {
       document.getElementById("info-text").textContent = "Loading teachers...";
