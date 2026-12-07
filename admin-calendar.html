@@ -72,7 +72,7 @@
       background: rgba(255, 255, 255, 0.24);
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
       cursor: pointer;
     }
@@ -308,6 +308,7 @@
     <div class="top-bar">
       <h2>📅 Admin Calendar</h2>
       <div class="top-right">
+        <button type="button" class="font-btn" id="push-btn" onclick="enableAdminPushNotifications()">🔔 Push Alert</button>
         <button type="button" class="font-btn" onclick="adjustFontSize(-0.08)">A-</button>
         <button type="button" class="font-btn" onclick="adjustFontSize(0.08)">A+</button>
         <button type="button" class="font-btn" onclick="lockAdminSession()">🔒 Lock</button>
@@ -521,6 +522,18 @@
     const SESSION_KEY = "bps_admin_cal_auth_v1";
     const SESSION_MARK = "BPS_ADMIN_CAL_AUTH_OK_123";
     const HASH_FLAG = "bps_cal_ok=123";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBmwn4kfa_5_b-6jwn03b4DeGT_YfwSzYE",
+      authDomain: "bps-face-app-notification.firebaseapp.com",
+      projectId: "bps-face-app-notification",
+      storageBucket: "bps-face-app-notification.firebasestorage.app",
+      messagingSenderId: "697672594838",
+      appId: "1:697672594838:web:18c1ce7f4c0ccc9d7c19b7",
+      measurementId: "G-P2H3G2VWG0"
+    };
+    const FIREBASE_VAPID_KEY = "BBkjcLfrQ7qPwXPc67Dvs0wzw1NMzj3h9B2w4I6HdI6ZP8nji5HG6pK-4urLvQJUgmDfjzhdF-mKRqX1JKDR5JU";
+
     const now = new Date();
     let currentFontScale = 1.42;
     let lastMonthVal = "", lastAttMap = {}, activeKpiFilter = "ALL";
@@ -529,6 +542,67 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+    }
+
+    function loadFirebaseMessagingCompat_() {
+      if (window.firebase && window.firebase.messaging) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const s1 = document.createElement("script");
+        s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+        s1.onload = () => {
+          const s2 = document.createElement("script");
+          s2.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";
+          s2.onload = resolve;
+          s2.onerror = reject;
+          document.head.appendChild(s2);
+        };
+        s1.onerror = reject;
+        document.head.appendChild(s1);
+      });
+    }
+
+    async function enableAdminPushNotifications() {
+      const btn = document.getElementById("push-btn");
+      try {
+        if (!("Notification" in window)) {
+          alert("इस ब्राउज़र में नोटिफिकेशन सपोर्ट नहीं है।");
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") {
+          alert("नोटिफिकेशन परमिशन Allow करें ताकि अटेंडेंस अलर्ट मिल सकें।");
+          return;
+        }
+        if (btn) btn.textContent = "⏳...";
+        await loadFirebaseMessagingCompat_();
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        const swReg = await navigator.serviceWorker.ready;
+        const token = await firebase.messaging().getToken({
+          vapidKey: FIREBASE_VAPID_KEY,
+          serviceWorkerRegistration: swReg
+        });
+        if (!token) {
+          if (btn) btn.textContent = "🔔 Push Alert";
+          alert("FCM Token जनरेट नहीं हो पाया।");
+          return;
+        }
+        await fetch(EXEC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "saveFcmToken",
+            token: token,
+            role: "Admin_Calendar_PWA",
+            label: navigator.userAgent.slice(0, 60)
+          })
+        });
+        if (btn) btn.textContent = "🔔 Push ON";
+        alert("FCM पुश नोटिफिकेशन इनेबल हो गया और टोकन सेव हो गया!");
+      } catch (err) {
+        if (btn) btn.textContent = "🔔 Push Alert";
+        alert("FCM सेटअप त्रुटि: " + err);
+      }
     }
 
     const curYm = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
