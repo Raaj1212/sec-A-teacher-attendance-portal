@@ -1,24 +1,20 @@
 {
-  "id": "bps-admin-calendar-pwa",
-  "name": "BPS Admin Universal Calendar",
+  "name": "BPS Admin Calendar",
   "short_name": "BPS Admin Cal",
-  "description": "Brahmadev Public School Admin Attendance Calendar & Reports",
   "start_url": "./admin-calendar.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "fullscreen"],
-  "orientation": "portrait-primary",
   "background_color": "#f8fafc",
   "theme_color": "#312e81",
   "icons": [
     {
-      "src": "https://drive.google.com/thumbnail?id=13ZFSPQaCDl_ixj9ThF53F5Hq6v14ENF4&sz=w192",
+      "src": "https://lh3.googleusercontent.com/d/1tGP6vHWggBZlOoO9Kp75s2kGzBR0fcax",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://drive.google.com/thumbnail?id=13ZFSPQaCDl_ixj9ThF53F5Hq6v14ENF4&sz=w512",
+      "src": "https://lh3.googleusercontent.com/d/1tGP6vHWggBZlOoO9Kp75s2kGzBR0fcax",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
