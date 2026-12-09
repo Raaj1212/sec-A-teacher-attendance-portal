@@ -9,6 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="BPS Admin Cal">
   <link rel="manifest" href="./admin-manifest.json">
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1tGP6vHWggBZlOoO9Kp75s2kGzBR0fcax">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1tGP6vHWggBZlOoO9Kp75s2kGzBR0fcax">
   <title>BPS Admin Universal Teacher Calendar</title>
   <style>
     :root {
@@ -265,6 +267,58 @@
     .row-late { background: #fffbeb; }
     .row-in { background: #f0fdf4; }
 
+    #day-detail-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 2.5px solid var(--primary);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+    }
+    .modal-head {
+      background: linear-gradient(135deg, #312e81, #0284c7);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 900;
+    }
+    .modal-close {
+      width: auto;
+      min-height: 38px;
+      padding: 4px 12px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+    }
+    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      gap: 8px;
+    }
+    .modal-row span:first-child { color: var(--muted); }
+    .modal-row span:last-child { color: var(--text); text-align: right; }
+
     #lock-screen { width: 100%; min-height: 100vh; min-height: 100dvh; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 55%, #e0f2fe 100%); }
     .lock-hero {
       background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
@@ -280,7 +334,11 @@
     #lock-msg { color: var(--c-absent); font-size: 17px; font-weight: 900; margin-top: 12px; text-align: center; }
 
     @media print {
-      .top-bar, .view-switch, .controls, .no-print, .kpi-hint { display: none !important; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-bar, .view-switch, .controls, .no-print, .kpi-hint, .pdf-btn, #day-detail-modal { display: none !important; }
       body, .wrap, .card { background: #ffffff !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; }
       .table-wrap { max-height: none !important; overflow: visible !important; border: none !important; }
       table { font-size: 13px !important; font-weight: 900 !important; }
@@ -507,6 +565,17 @@
           </table></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- DAY DETAIL MODAL (FULL TIME WITH SECONDS) -->
+  <div id="day-detail-modal" onclick="if(event.target.id==='day-detail-modal') closeDayDetailModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modal-date-title">📅 Date Details</span>
+        <button type="button" class="modal-close" onclick="closeDayDetailModal()">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
     </div>
   </div>
 
@@ -1111,6 +1180,34 @@
         .catch(err => { document.getElementById("info-text").textContent = "Error: " + err; });
     }
 
+    function openDayDetailModal(dayNum, isoDate, dayCat) {
+      const rec = lastAttMap[dayNum] || lastAttMap[String(dayNum)] || null;
+      const dmy = isoToDmy(isoDate);
+      const tSel = document.getElementById("teacher-select");
+      const tName = tSel && tSel.selectedOptions[0] ? tSel.selectedOptions[0].text : "";
+      document.getElementById("modal-date-title").textContent = `📅 ${dmy}`;
+
+      let rowsHtml = `<div class="modal-row"><span>Teacher</span><span class="col-name">${esc(tName)}</span></div>`;
+      if (rec) {
+        rowsHtml += `
+          <div class="modal-row"><span>First In</span><span class="col-in">${esc(rec.firstIn || "-")}</span></div>
+          <div class="modal-row"><span>In Status</span><span class="${String(rec.inStatus || "").toLowerCase().indexOf("late") >= 0 ? "col-late" : "col-in"}">${esc(rec.inStatus || "-")}</span></div>
+          <div class="modal-row"><span>Last Out</span><span class="col-out">${esc(rec.lastOut || "-")}</span></div>
+          <div class="modal-row"><span>Out Status</span><span class="${String(rec.outStatus || "").toLowerCase().indexOf("pre-out") >= 0 ? "col-preout" : "col-out"}">${esc(rec.outStatus || "-")}</span></div>
+        `;
+      } else if (dayCat === "absent") {
+        rowsHtml += `<div class="modal-row"><span>Status</span><span class="col-absent">ABSENT</span></div>`;
+      } else {
+        rowsHtml += `<div class="modal-row"><span>Status</span><span>No Record / Upcoming</span></div>`;
+      }
+      document.getElementById("modal-body-content").innerHTML = rowsHtml;
+      document.getElementById("day-detail-modal").style.display = "flex";
+    }
+
+    function closeDayDetailModal() {
+      document.getElementById("day-detail-modal").style.display = "none";
+    }
+
     function renderGrid(mVal, attMap) {
       const [yStr, mStr] = mVal.split("-");
       const year = parseInt(yStr, 10), monthIdx = parseInt(mStr, 10) - 1;
@@ -1155,7 +1252,7 @@
         if (activeKpiFilter === "absent" && dayCat === "absent") isMatch = true;
 
         const stateCls = (activeKpiFilter !== "ALL") ? (isMatch ? " highlighted" : " dimmed") : "";
-        html += `<div class="day ${dayClass}${stateCls}" onclick="if('${dayCat}'!=='none')setKpiFilter('${dayCat}')"><div class="day-num">${d}</div>${body}</div>`;
+        html += `<div class="day ${dayClass}${stateCls}" onclick="openDayDetailModal(${d}, '${isoDate}', '${dayCat}')"><div class="day-num">${d}</div>${body}</div>`;
       }
       document.getElementById("kpi-present").textContent = String(presentCount);
       document.getElementById("kpi-absent").textContent = String(absentCount);
